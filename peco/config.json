@@ -6,9 +6,5 @@
         "Selected": ["black", "on_white"],
         "Query": ["white", "on_black"],
         "Matched": ["bold", "grey", "on_black"]
-    },
-    "Keymap": {
-        "M-p": "peco.SelectUp",
-        "M-n": "peco.SelectDown"
     }
 }
