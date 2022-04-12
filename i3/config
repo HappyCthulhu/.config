@@ -79,8 +79,47 @@ client.placeholder      #000000 #0c0c0c #ffffff #000000   #0c0c0c
 
 # SHORTCUTS PART
 
+# Make the currently focused window a scratchpad
+bindsym $mod+Shift+minus move scratchpad
+
+# Show the first scratchpad window
+bindsym $mod+minus scratchpad show
+
+# overall scratchpads
+bindsym --release $mod+Ctrl+1, sticky disable, mark "1", move scratchpad
+bindsym --release $mod+Mod1+1 [con_mark="1"] scratchpad show
+bindsym --release $mod+Mod1+Ctrl+1 [con_mark="1"] focus
+bindsym --release $mod+Ctrl+2, sticky disable, mark "2", move scratchpad
+bindsym --release $mod+Mod1+2 [con_mark="2"] scratchpad show
+bindsym --release $mod+Mod1+Ctrl+2 [con_mark="2"] focus
+bindsym --release $mod+Ctrl+3, sticky disable, mark "3", move scratchpad
+bindsym --release $mod+Mod1+3 [con_mark="3"] scratchpad show
+bindsym --release $mod+Mod1+Ctrl+3 [con_mark="3"] focus
+bindsym --release $mod+Ctrl+4, sticky disable, mark "4", move scratchpad
+bindsym --release $mod+Mod1+4 [con_mark="4"] scratchpad show
+bindsym --release $mod+Mod1+Ctrl+4 [con_mark="4"] focus
+bindsym --release $mod+Ctrl+5, sticky disable, mark "5", move scratchpad
+bindsym --release $mod+Mod1+5 [con_mark="5"] scratchpad show
+bindsym --release $mod+Mod1+Ctrl+5 [con_mark="5"] focus
+bindsym --release $mod+Ctrl+6, sticky disable, mark "6", move scratchpad
+bindsym --release $mod+Mod1+6 [con_mark="6"] scratchpad show
+bindsym --release $mod+Mod1+Ctrl+6 [con_mark="6"] focus
+bindsym --release $mod+Ctrl+7, sticky disable, mark "7", move scratchpad
+bindsym --release $mod+Mod1+7 [con_mark="7"] scratchpad show
+bindsym --release $mod+Mod1+Ctrl+7 [con_mark="7"] focus
+bindsym --release $mod+Ctrl+8, sticky disable, mark "8", move scratchpad
+bindsym --release $mod+Mod1+8 [con_mark="8"] scratchpad show
+bindsym --release $mod+Mod1+Ctrl+8 [con_mark="8"] focus
+bindsym --release $mod+Ctrl+9, sticky disable, mark "9", move scratchpad
+bindsym --release $mod+Mod1+9 [con_mark="9"] scratchpad show
+bindsym --release $mod+Mod1+Ctrl+9 [con_mark="9"] focus
+bindsym --release $mod+Ctrl+0, sticky disable, mark "0", move scratchpad
+bindsym --release $mod+Mod1+0 [con_mark="0"] scratchpad show
+bindsym --release $mod+Mod1+Ctrl+0 [con_mark="0"] focus
+
 # betterlockscreen
 bindsym $mod+shift+x exec setxkbmap "us"; exec betterlockscreen -l dim
+bindsym $mod+shift+Cyrillic_che exec setxkbmap "us"; exec betterlockscreen -l dim
 
 # use pactl to adjust volume in PulseAudio.
 set $refresh_i3status killall -SIGUSR1 i3status
@@ -229,7 +268,8 @@ bindsym $mod+Shift+F9 move container to workspace number $ws19
 bindsym $mod+Shift+F10 move container to workspace number $ws20
 
 # move to last focused workspace
-bindsym --release $mod+Ctrl+6 workspace back_and_forth
+bindsym --release $mod+Mod1+p workspace back_and_forth
+bindsym --release $mod+Mod1+Cyrillic_ze workspace back_and_forth
 
 # switch move windows between workspaces
 ## next workspace
@@ -323,7 +363,7 @@ bindsym --release Ctrl+l exec xdotool key --clearmodifiers --delay 0 Right 2> /d
 bindsym --release Ctrl+Cyrillic_de exec xdotool key --clearmodifiers --delay 0 Right 2> /dev/null
 
 # flameshot. Change layout to us and activate flameshot gui mode
-bindsym --release $mod+Ctrl+Shift+6 exec setxkbmap "us" && flameshot gui
+bindsym --release Ctrl+Shift+7 exec setxkbmap "us" && flameshot gui
 
 
 # AUTOEXEC PART:
