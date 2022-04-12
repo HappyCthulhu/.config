@@ -1,0 +1,29 @@
+[icons]
+# font awesome
+TelegramDesktop = ""
+firefox = ""
+Alacritty = ""
+Termite = ""
+Thunderbird = ""
+Gpick = ""
+Nautilus = "📘"
+# smile emoji
+MyNiceProgram = "😛"
+jetbrains-pycharm = "💻"
+
+[aliases]
+TelegramDesktop = "Telegram"
+#google-chrome = "Chrome"
+"Org\\.gnome\\.Nautilus" = "Nautilus"
+jetbrains-pycharm = "Pycharm"
+"Telegram.*" = "shit"
+
+[general]
+separator = "  "
+default_icon = ""
+wm_property = "name"
+
+[options]
+remove_duplicates = false
+no_names = false
+no_icon_names = false
