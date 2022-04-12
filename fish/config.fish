@@ -32,14 +32,6 @@ function fish_user_key_bindings
 
     bind \cr -M insert peco_select_history
 
-    bind -M insert \cp history-token-search-backward
-    # doesnt working:
-    bind \cp history-token-search-forward
-
-    bind -M insert \cn history-token-search-forward
-    # doesnt working:
-    bind \cn history-token-search-forward
-
 end
 
 direnv hook fish | source
