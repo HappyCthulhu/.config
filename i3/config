@@ -40,11 +40,12 @@ workspace 2 output DP2-1
 workspace 3 output DP2-1 DP-2-1
 workspace 4 output DP2-1 DP-2-1
 workspace 5 output DP2-1 DP-2-1
-workspace 6 output DP2-2 DP-2-1
-workspace 7 output DP2-2 DP-2-2
-workspace 8 output DP2-2 DP-2-2
-workspace 9 output DP2-2 DP-2-2
-workspace 10 output DP2-2 DP-2-2
+workspace 6 output DP2-2 DP-2-2 DP-2-3
+workspace 7 output DP2-2 DP-2-2 DP-2-3
+workspace 8 output DP2-2 DP-2-2 DP-2-3
+workspace 9 output DP2-2 DP-2-2 DP-2-3
+workspace 10 output DP2-2 DP-2-2 DP-2-3
+
 
 # Start i3bar to display a workspace bar (plus the system information i3status
 bar {
@@ -350,17 +351,17 @@ bindsym --release $mod+Ctrl+s layout stacked
 
 # arrows with shortcuts instead of arrows
 ## up
-bindsym --release Ctrl+p exec xdotool key --clearmodifiers --delay 0 Up 2> /dev/null
-bindsym --release Ctrl+Cyrillic_ze exec xdotool key --clearmodifiers --delay 0 Up 2> /dev/null
+bindsym --release $mod+Ctrl+p exec xdotool key --clearmodifiers --delay 0 Up 2> /dev/null
+bindsym --release $mod+Ctrl+Cyrillic_ze exec xdotool key --clearmodifiers --delay 0 Up 2> /dev/null
 ## down
-bindsym --release Ctrl+n exec xdotool key --clearmodifiers --delay 0 Down 2> /dev/null
-bindsym --release Ctrl+Cyrillic_te exec xdotool key --clearmodifiers --delay 0 Down 2> /dev/null
+bindsym --release $mod+Ctrl+n exec xdotool key --clearmodifiers --delay 0 Down 2> /dev/null
+bindsym --release $mod+Ctrl+Cyrillic_te exec xdotool key --clearmodifiers --delay 0 Down 2> /dev/null
 ## left
-bindsym --release Ctrl+h exec xdotool key --clearmodifiers --delay 0 Left 2> /dev/null
-bindsym --release Ctrl+Cyrillic_er exec xdotool key --clearmodifiers --delay 0 Left 2> /dev/null
+bindsym --release $mod+Mod1+Ctrl+h exec xdotool key --clearmodifiers --delay 0 Left 2> /dev/null
+bindsym --release $mod+Mod1+Ctrl+Cyrillic_er exec xdotool key --clearmodifiers --delay 0 Left 2> /dev/null
 ## right
-bindsym --release Ctrl+l exec xdotool key --clearmodifiers --delay 0 Right 2> /dev/null
-bindsym --release Ctrl+Cyrillic_de exec xdotool key --clearmodifiers --delay 0 Right 2> /dev/null
+bindsym --release $mod+Mod1+Ctrl+l exec xdotool key --clearmodifiers --delay 0 Right 2> /dev/null
+bindsym --release $mod+Mod1+Ctrl+Cyrillic_de exec xdotool key --clearmodifiers --delay 0 Right 2> /dev/null
 
 # flameshot. Change layout to us and activate flameshot gui mode
 bindsym --release Ctrl+Shift+7 exec setxkbmap "us" && flameshot gui
