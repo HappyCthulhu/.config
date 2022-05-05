@@ -1,18 +1,18 @@
 {
 	"name": "Vimium C",
-	"@time": "3/26/2022, 9:52:34 AM",
-	"time": 1648277554039,
+	"@time": "5/5/2022, 6:12:30 PM",
+	"time": 1651763550416,
 	"environment": {
-		"extension": "1.97.0",
+		"extension": "1.98.0",
 		"platform": "linux",
-		"chrome": "97"
+		"chrome": "100"
 	},
 	"exclusionRules": [],
 	"keyMappings": [
 		"map  , showHelp",
 		"map  о scrollDown",
 		"map  л scrollUp",
-		"map  р scrollLeft",
+		"map  р scrolhttps://plugins.jetbrains.com/plugin/12153-comrade-neovimlLeft",
 		"map  д scrollRight",
 		"map  пп scrollToTop",
 		"map  П scrollToBottom",
@@ -97,8 +97,8 @@
 		"map  М enterVisualLineMode",
 		"",
 		"",
-		"",
-		"",
+		"mapKey : ^",
+		"mapKey ; $",
 		"mapKey й q",
 		"mapKey ц w",
 		"mapKey у e",
