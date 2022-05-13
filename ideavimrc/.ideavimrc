@@ -1,0 +1,92 @@
+set ignorecase
+set hlsearch!
+set surround
+nnoremap <esc> :noh<return><esc>
+Plugin 'lyokha/vim-xkbswitch'
+let g:XkbSwitchEnabled = 1
+
+
+
+let rumap = 'йцукенгшщзхъфывапролджэёячсмитьбюЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ;'
+let enmap = 'qwertyuiop[]asdfghjkl;''\zxcvbnm,.QWERTYUIOP{}ASDFGHJKL:"ZXCVBNM<>$'
+let mapLen = strchars(rumap)
+let i = 0
+while i < mapLen
+    let ruChar = matchstr(rumap, ".", byteidx(rumap, i))
+    let enChar = enmap[i]
+    "echo 'map '.ruChar.' '.enChar
+    execute 'map '.ruChar.' '.enChar
+    execute 'cmap '.ruChar.' '.enChar
+    let i += 1
+endwhile
+
+map Ё \|
+cmap Ё \|
+
+map й q
+map ц w
+map у e
+map к r
+map е t
+map н y
+map г u
+map ш i
+map щ o
+map з p
+map х [
+map ъ ]
+map ф a
+map ы s
+map в d
+map а f
+map п g
+map р h
+map о j
+map л k
+map д l
+map ж ;
+map э '
+map ё \
+map я z
+map ч x
+map с c
+map м v
+map и b
+map т n
+map ь m
+map б ,
+map ю .
+map Й Q
+map Ц W
+map У E
+map К R
+map Е T
+map Н Y
+map Г U
+map Ш I
+map Щ O
+map З P
+map Х {
+map Ъ }
+map Ф A
+map Ы S
+map В D
+map А F
+map П G
+map Р H
+map О J
+map Л K
+map Д L
+map Ж :
+map Э "
+map Я Z
+map Ч X
+map С C
+map М V
+map И B
+map Т N
+map Ь M
+map Б <
+map Ю >
+map Ё /|
+map ; $
