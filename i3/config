@@ -34,8 +34,8 @@ set $ws19 " 19 "
 set $ws20 " 20 "
 
 # putting specific workspaces on VGA  
-workspace 0 output eDP1
-workspace 1 output eDP1
+workspace 0 output eDP1 e-DP1
+workspace 1 output eDP1 e-DP1
 workspace 2 output DP2-1
 workspace 3 output DP2-1 DP-2-1
 workspace 4 output DP2-1 DP-2-1
@@ -146,12 +146,9 @@ bindsym --release $mod+BackSpace kill
 ## start window
 bindsym $mod+o exec rofi -show window
 bindsym $mod+Cyrillic_shcha exec rofi -show window
-## start dmenu
-bindsym --release $mod+Shift+M exec rofi -show drun
-bindsym --release $mod+Shift+Cyrillic_softsign exec dmenu_run 
-## start run
-bindsym --release $mod+Shift_L+Mod1+Cyrillic_softsign exec rofi -show run
-bindsym --release $mod+Shift+Mod1+M exec rofi -show run
+## start combi mode
+bindsym --release $mod+m exec rofi -show combi
+bindsym --release $mod+Cyrillic_softsign exec rofi -show combi
 
 # change focus
 bindsym --release $mod+Cyrillic_er focus left
