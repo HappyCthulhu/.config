@@ -363,6 +363,9 @@ bindsym --release $mod+Mod1+Ctrl+Cyrillic_de exec xdotool key --clearmodifiers -
 # flameshot. Change layout to us and activate flameshot gui mode
 bindsym --release Ctrl+Shift+7 exec setxkbmap "us" && flameshot gui
 
+# gpaste
+bindsym --release $mod+v exec /usr/libexec/gpaste/gpaste-ui
+bindsym --release $mod+Cyrillic_em exec /usr/libexec/gpaste/gpaste-ui
 
 # AUTOEXEC PART:
 
@@ -384,6 +387,9 @@ exec_always --no-startup-id warpd
 
 # dunst
 exec_always --no-startup-id dunst -config ~/.config/dunst/dunstrc
+
+# gpaste
+exec_always --no-startup-id gpaste-client start
 
 # FOR FUTURE TUNNING
 #exec_always --no-startup-id autorandr -l three_displays
