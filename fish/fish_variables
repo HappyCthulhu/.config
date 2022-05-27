@@ -4,7 +4,6 @@ SETUVAR --export CONFIG:/home/valera/PycharmProjects/platform/config\x2ejson
 SETUVAR --export LS_COLORS:ow\x3d01\x3b30\x3b46\x3a\x2a\x2epy\x3d38\x3b5\x3b175\x3a\x2a\x2ejson\x3d38\x3b5\x3b222\x3a\x2a\x2ezip\x3d38\x3b5\x3b43\x3a\x2a\x2egz\x3d38\x3b5\x3b43\x3a\x2a\x2edeb\x3d38\x3b5\x3b43\x3a\x2a\x2exz\x3d38\x3b5\x3b43\x3a\x2a\x2exz\x3d38\x3b5\x3b43\x3a\x2a\x2epdf\x3d38\x3b5\x3b203\x3a\x2a\x2etxt\x3d38\x3b5\x3b203\x3a\x2a\x2edocx\x3d38\x3b5\x3b203\x3a\x2a\x2ehtml\x3d38\x3b5\x3b203\x3a\x2a\x2exlxs\x3d38\x3b5\x3b203
 SETUVAR --export --path PLATFORM_PATH:/home/valera/PycharmProjects/platform/
 SETUVAR __fish_initialized:3100
-SETUVAR _fish_abbr___kill__processes:/home/valera/PycharmProjects/kill_processes/kill_processes
 SETUVAR _fish_abbr___kill__services:source\x20/home/valera/PycharmProjects/platform/script_for_services/venv/bin/activate\x2efish\x20\x26\x26\x20shellpy\x20/home/valera/PycharmProjects/platform/script_for_services/kill_services\x2espy\x20\x26\x26\x20deactivate
 SETUVAR _fish_abbr___launch__service:bash\x5c\x5c\x5c\x20\x2dc\x5c\x5c\x5c\x20\x5c\x5c\x5c\x27set\x2dtitle\x5c\x5c\x5c\x20\x5c\x5c\x5c\x241\x5c\x5c\x5c\x20\x5c\x5c\x5c\x26\x5c\x5c\x5c\x26\x5c\x5c\x5c\x20\x5c\x5c\x5c\x22/home/valera/PycharmProjects/platform/services/\x5c\x5c\x5c\x241/\x5c\x5c\x5c\x241
 SETUVAR _fish_abbr___launch__services:source\x20/home/valera/PycharmProjects/platform/script_for_services/venv/bin/activate\x2efish\x20\x26\x26\x20shellpy\x20/home/valera/PycharmProjects/platform/script_for_services/launch_services\x2espy\x20\x26\x26\x20deactivate
