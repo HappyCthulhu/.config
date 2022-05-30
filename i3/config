@@ -230,6 +230,7 @@ bindsym $mod+0 workspace number $ws10
 
 # move focused container to workspace FIRST-LEVEL
 bindsym $mod+Shift+asciitilde move container to workspace number $ws0
+bindsym $mod+Shift+Cyrillic_io move container to workspace number $ws0
 bindsym $mod+Shift+1 move container to workspace number $ws1
 bindsym $mod+Shift+2 move container to workspace number $ws2
 bindsym $mod+Shift+3 move container to workspace number $ws3
