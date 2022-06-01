@@ -304,10 +304,20 @@ mode "resize" {
     bindsym k resize shrink height 1 px or 1 ppt
     bindsym l resize grow width 1 px or 1 ppt
 
+    bindsym Cyrillic_er resize shrink width 1 px or 1 ppt
+    bindsym Cyrillic_o resize grow height 1 px or 1 ppt
+    bindsym Cyrillic_el resize shrink height 1 px or 1 ppt
+    bindsym Cyrillic_de resize grow width 1 px or 1 ppt
+
     bindsym Shift+h resize shrink width 10 px or 10 ppt
     bindsym Shift+j resize grow height 10 px or 10 ppt
     bindsym Shift+k resize shrink height 10 px or 10 ppt
     bindsym Shift+l resize grow width 10 px or 10 ppt
+
+    bindsym Shift+Cyrillic_er resize shrink width 10 px or 10 ppt
+    bindsym Shift+Cyrillic_o  resize shrink height 10 px or 10 ppt
+    bindsym Shift+Cyrillic_el resize grow height 10 px or 10 ppt
+    bindsym Shift+Cyrillic_de resize grow width 10 px or 10 ppt
 
     # back to normal: Enter or Escape or $mod+r
     bindsym Return mode "default"
@@ -317,7 +327,7 @@ mode "resize" {
 
 # resize Window
 bindsym --release $mod+r mode "resize"
-
+bindsym --release $mod+Cyrillic_ka mode "resize" 
 # for language input
 bindsym --release $mod+space exec i3-keyboard-layout cycle us ru
 
