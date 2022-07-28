@@ -172,14 +172,14 @@
     foreground = "#49ada7"
     background = "#191311"
     #background = "#2B313C"
-    timeout = 10
+    timeout = 5
 
 [urgency_normal]
     frame_color = "#6ab445"
     foreground = "#ffffff"
     background = "#191311"
     #background = "#2B313C"
-    timeout = 15
+    timeout = 5
 
 [urgency_critical]
     frame_color = "#a35134"
