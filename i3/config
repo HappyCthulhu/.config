@@ -375,13 +375,17 @@ bindsym --release $mod+Mod1+Ctrl+Cyrillic_de exec xdotool key --clearmodifiers -
 bindsym --release Ctrl+Shift+7 exec setxkbmap "us" && flameshot gui
 
 # gpaste
-bindsym --release $mod+v exec /usr/libexec/gpaste/gpaste-ui
-bindsym --release $mod+Cyrillic_em exec /usr/libexec/gpaste/gpaste-ui
+#bindsym --release $mod+v exec /usr/libexec/gpaste/gpaste-ui
+#bindsym --release $mod+Cyrillic_em exec /usr/libexec/gpaste/gpaste-ui
 
 # AUTOEXEC PART:
 
 # xss-lock grabs a logind suspend inhibit lock and will use i3lock to lock the
 exec --no-startup-id xss-lock -- /home/valera/.config/i3/lock.sh
+
+# disable touchpad
+exec_always xinput | grep 'Synaptics TouchPad' | grep -Eo 'id=[0-9]{2}' | tr -dc '0-9' | xargs xinput disable
+
 
 # some shit for batter idk
 exec /usr/lib/x86_64-linux-gnu/libexec/org_kde_powerdevil
@@ -392,12 +396,17 @@ exec --no-startup-id nm-applet
 
 # for keyboard speed					dly speed
 exec_always --no-startup-id xset r rate 500 60 
-
 # warpd
 exec_always --no-startup-id warpd
 
+# betterlockscreen
+exec --no-startup-id betterlockscreen -w
+
 # dunst
 exec_always --no-startup-id dunst -config ~/.config/dunst/dunstrc
+
+# picom
+exec_always --no-startup-id picom &
 
 # gpaste
 exec_always --no-startup-id gpaste-client start
