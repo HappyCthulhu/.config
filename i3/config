@@ -49,10 +49,34 @@ workspace 10 output DP2-2 DP-2-2 DP-2-3
 
 # Start i3bar to display a workspace bar (plus the system information i3status
 bar {
-	status_command i3status --config $HOME/.config/i3/i3status.conf  | /bin/_change_layouts
+	#status_command i3status --config $HOME/.config/i3/i3status.conf  | /bin/_change_layouts
+	position top
 
     # status_command /bin/_change_layouts
-	position top
+
+    font pango:Inconsolata 10
+	tray_output none
+	status_command ~/bumblebee-status/bumblebee-status \
+        -m layout-xkb \
+        -m pasink \
+        -m battery \
+        -m date \
+        -m time \
+        -m dunst \
+        -m nic \
+        -m publicip \
+        -m disk:root \
+        -m cpu \
+        -m memory \
+        -m docker_ps \
+        -m arandr \
+		-p root.path=/ time.format="%H:%M" date.format="%a, %b %d %Y" \
+        -p battery.device="BAT1" \
+        -p nic.exclude="lo,enp0s25,docker0,br-0e4b347152f3" \
+        -p nic.format="{ssid} {ip}" \
+        -p memory.format="{percent:05.02f}%" \
+        -p disk.format="{left}" \
+		-t nord-powerline
 
     colors {
     background #2f343f
