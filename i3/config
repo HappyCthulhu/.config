@@ -63,7 +63,7 @@ bar {
     # colour of border, background, and text
     focused_workspace   #2f343f #4779e6 #d8dee8
     active_workspace    #2f343f #bf616a #d8dee8
-    inactive_workspace  #d8dee8 #2f343f #d8dee8
+    inactive_workspace  #2f343f #2f343f #d8dee8
     urgent_workspace    #2f343f #ebcb8b #2f343f
     }
 
