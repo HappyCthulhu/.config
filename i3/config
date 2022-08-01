@@ -50,19 +50,16 @@ workspace 10 output DP2-2 DP-2-2 DP-2-3
 # Start i3bar to display a workspace bar (plus the system information i3status
 bar {
 	#status_command i3status --config $HOME/.config/i3/i3status.conf  | /bin/_change_layouts
+	tray_output eDP1
 	position top
-
-    # status_command /bin/_change_layouts
-
+    
     font pango:Inconsolata 10
-	tray_output none
 	status_command ~/bumblebee-status/bumblebee-status \
         -m layout-xkb \
         -m pasink \
         -m battery \
         -m date \
         -m time \
-        -m dunst \
         -m nic \
         -m publicip \
         -m disk:root \
@@ -429,7 +426,7 @@ exec_always --no-startup-id warpd
 exec --no-startup-id betterlockscreen -w
 
 # dunst
-exec_always --no-startup-id dunst -config ~/.config/dunst/dunstrc
+#exec_always --no-startup-id dunst -config ~/.config/dunst/dunstrc
 
 # picom
 exec_always --no-startup-id picom &
