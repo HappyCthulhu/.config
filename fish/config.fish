@@ -52,6 +52,19 @@ set LS_COLORS 'ow=01;30;46:*.py=38;5;175:*.json=38;5;222:*.zip=38;5;43:*.gz=38;5
 
 set -Ux PYENV_ROOT $HOME/.pyenv
 set -U fish_user_paths $PYENV_ROOT/bin $fish_user_paths
+
 pyenv init - | source
+
 alias brew="env PATH=(string replace (pyenv root)/shims '' \"\$PATH\") brew"
 alias ranger="/opt/ranger/ranger.py"
+alias v="/usr/bin/vim"
+alias n="/usr/bin/nvim"
+
+#if test -f /root/.autojump/share/autojump/autojump.fish; . /root/.autojump/share/autojump/autojump.fish; end
+
+begin
+    set --local AUTOJUMP_PATH $HOME/.autojump/share/autojump/autojump.fish
+    if test -e $AUTOJUMP_PATH
+        source $AUTOJUMP_PATH
+    end
+end
