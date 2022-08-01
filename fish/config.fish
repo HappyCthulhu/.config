@@ -59,6 +59,8 @@ alias brew="env PATH=(string replace (pyenv root)/shims '' \"\$PATH\") brew"
 alias ranger="/opt/ranger/ranger.py"
 alias v="/usr/bin/vim"
 alias n="/usr/bin/nvim"
+alias c="/usr/bin/cat"
+alias b="/home/valera/.local/bin/bat"
 
 #if test -f /root/.autojump/share/autojump/autojump.fish; . /root/.autojump/share/autojump/autojump.fish; end
 
