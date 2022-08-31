@@ -54,7 +54,7 @@ bar {
 	position top
     
     font pango:Inconsolata 10
-	status_command ~/bumblebee-status/bumblebee-status \
+	status_command ~/.config/i3/bumblebee-status/bumblebee-status \
         -m layout-xkb \
         -m pasink \
         -m battery \
@@ -425,7 +425,7 @@ exec_always --no-startup-id xset r rate 500 60
 exec_always --no-startup-id warpd
 
 # betterlockscreen
-exec --no-startup-id betterlockscreen -w
+exec_always --no-startup-id betterlockscreen -w
 
 # dunst
 #exec_always --no-startup-id dunst -config ~/.config/dunst/dunstrc
