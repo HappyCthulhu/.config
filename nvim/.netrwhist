@@ -1,0 +1,12 @@
+let g:netrw_dirhistmax  =10
+let g:netrw_dirhistcnt =0
+let g:netrw_dirhist_0='/home/valera/PycharmProjects/HH_mailer_django/HH_mailer_django'
+let g:netrw_dirhist_9='/home/valera/PycharmProjects/emailverifier_django_docker/config/settings'
+let g:netrw_dirhist_8='/home/valera/PycharmProjects/flowers/app/migrations'
+let g:netrw_dirhist_7='/home/valera/PycharmProjects/i3-alt-tab.py'
+let g:netrw_dirhist_6='/home/valera/PycharmProjects/notion_plugin/some_tests/unit_tests'
+let g:netrw_dirhist_5='/home/valera/.config/direnv'
+let g:netrw_dirhist_4='/home/valera/.ssh'
+let g:netrw_dirhist_3='/home/valera/.config/i3'
+let g:netrw_dirhist_2='/home/valera'
+let g:netrw_dirhist_1='/home/valera/.vim'
