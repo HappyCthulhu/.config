@@ -23,38 +23,41 @@ let python_highlight_all = 1
 set t_Co=256
 set autowriteall
 
+xnoremap("<leader>p", "\"_dP")
+
 
 set nocompatible              " be iMproved, required
 filetype off                  " required
 
 " set the runtime path to include Vundle and initialize
 set rtp+=~/.vim/bundle/Vundle.vim
-call vundle#begin()
+
+
 " alternatively, pass a path where Vundle should install plugins
 "call vundle#begin('~/some/path/here')
 
 " let Vundle manage Vundle, required
-Plugin 'VundleVim/Vundle.vim'
+"Plugin 'VundleVim/Vundle.vim'
 
 " The following are examples of different formats supported.
 " Keep Plugin commands between vundle#begin/end.
 " plugin on GitHub repo
-Plugin 'tpope/vim-fugitive'
+"Plugin 'tpope/vim-fugitive'
 " plugin from http://vim-scripts.org/vim/scripts.html
 " Plugin 'L9'
 " Git plugin not hosted on GitHub
-Plugin 'git://git.wincent.com/command-t.git'
+"Plugin 'git://git.wincent.com/command-t.git'
 " git repos on your local machine (i.e. when working on your own plugin)
 "Plugin 'file:///home/gmarik/path/to/plugin'
 " The sparkup vim script is in a subdirectory of this repo called vim.
 " Pass the path to set the runtimepath properly.
-Plugin 'rstacruz/sparkup', {'rtp': 'vim/'}
+"Plugin 'rstacruz/sparkup', {'rtp': 'vim/'}
 " Install L9 and avoid a Naming conflict if you've already installed a
 " different version somewhere else.
 " Plugin 'ascenator/L9', {'name': 'newL9'}
 
 " All of your Plugins must be added before the following line
-call vundle#end()            " required
+"call vundle#end()            " required
 filetype plugin indent on    " required
 " To ignore plugin indent changes, instead use:
 "filetype plugin on
@@ -103,9 +106,9 @@ runtime! debian.vim
 
 " Vim5 and later versions support syntax highlighting. Uncommenting the next
 " line enables syntax highlighting by default.
-if has("syntax")
-  syntax on
-endif
+"if has("syntax")
+"  syntax on
+"endif
 
 " If using a dark background within the editing area and syntax highlighting
 " turn on this option as well
@@ -137,7 +140,7 @@ set ignorecase
 set hlsearch!
 set noswapfile
 
-nnoremap <esc> :noh<return><esc>
+"nnoremap <esc> :noh<return><esc>
 
 " Clear highlighting on escape in normal mode
 
@@ -147,17 +150,50 @@ nnoremap <esc> :noh<return><esc>
 syntax enable
 filetype plugin indent on
 
-let g:XkbSwitchEnabled = 1
-
-let g:XkbSwitchIMappingsTrData = $HOME.'/opt/xkbswitch.tr'
-
-
-let g:XkbSwitchEnabled = 1
+"let g:XkbSwitchEnabled = 1
+"
+"let g:XkbSwitchIMappingsTrData = $HOME.'/opt/xkbswitch.tr'
+"
+"
+"let g:XkbSwitchEnabled = 1
 set undofile
 
-Plugin 'flazz/vim-colorschemes'
-Plugin 'tpope/vim-surround'
-Plugin 'google/vim-searchindex'
-Plugin 'dag/vim-fish'
-Plugin 'lyokha/vim-xkbswitch'
-Plugin 'mbbill/undotree'
+call plug#begin()
+Plug 'flazz/vim-colorschemes'
+Plug 'tpope/vim-surround'
+Plug 'google/vim-searchindex'
+Plug 'dag/vim-fish'
+"Plug 'lyokha/vim-xkbswitch'
+Plug 'mbbill/undotree'
+Plug 'easymotion/vim-easymotion'
+call plug#end()
+
+let g:EasyMotion_do_mapping = 0 " Disable default mappings
+
+" Jump to anywhere you want with minimal keystrokes, with just one key binding.
+" `s{char}{label}`
+nmap s <Plug>(easymotion-overwin-f)
+" or
+" `s{char}{char}{label}`
+" Need one more keystroke, but on average, it may be more comfortable.
+nmap s <Plug>(easymotion-overwin-f2)
+
+" Turn on case-insensitive feature
+let g:EasyMotion_smartcase = 1
+
+" JK motions: Line motions
+map <Leader>j <Plug>(easymotion-j)
+map <Leader>k <Plug>(easymotion-k)
+
+set clipboard=unnamed
+
+nmap <leader>p "+p
+nmap <leader>y "+y
+vmap <leader>y "+y
+nmap <leader>x "+x
+vmap <leader>x "+x
+
+
+vnoremap <C-c> "+y
+map <C-c> "+p
+vnoremap <C-c> "*y:let @+=@*<CR>
