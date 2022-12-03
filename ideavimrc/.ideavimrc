@@ -1,27 +1,20 @@
+"" Source your .vimrc source ~/.vimrc "" -- Suggested options -- Show a few lines of context around the cursor. Note that this makes the text scroll if you mouse-click near the start or end of the window. set scrolloff=5 " Do incremental searching. set incsearch " Don't use Ex mode, use Q for formatting. map Q gq "" -- Map IDE actions to IdeaVim -- https://jb.gg/abva4t "" Map \r to the Reformat Code action map \r <Action>(ReformatCode) "" Map <leader>d to start debug map <leader>d <Action>(Debug) "" Map \b to toggle the breakpoint on the current line map \b <Action>(ToggleLineBreakpoint)
+
+" Find more examples here: https://jb.gg/share-ideavimrc
+
+set relativenumber
+set number
+
+" greatest remap ever
+xnoremap p "_dP
+
 set ignorecase
 set hlsearch!
 set surround
-nnoremap <esc> :noh<return><esc>
-Plugin 'lyokha/vim-xkbswitch'
-let g:XkbSwitchEnabled = 1
+"nnoremap <esc> :noh<return><esc>
 
 
 
-let rumap = 'йцукенгшщзхъфывапролджэёячсмитьбюЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ;'
-let enmap = 'qwertyuiop[]asdfghjkl;''\zxcvbnm,.QWERTYUIOP{}ASDFGHJKL:"ZXCVBNM<>$'
-let mapLen = strchars(rumap)
-let i = 0
-while i < mapLen
-    let ruChar = matchstr(rumap, ".", byteidx(rumap, i))
-    let enChar = enmap[i]
-    "echo 'map '.ruChar.' '.enChar
-    execute 'map '.ruChar.' '.enChar
-    execute 'cmap '.ruChar.' '.enChar
-    let i += 1
-endwhile
-
-map Ё \|
-cmap Ё \|
 
 map й q
 map ц w
@@ -44,7 +37,6 @@ map р h
 map о j
 map л k
 map д l
-map ж ;
 map э '
 map ё \
 map я z
@@ -54,7 +46,6 @@ map м v
 map и b
 map т n
 map ь m
-map б ,
 map ю .
 map Й Q
 map Ц W
@@ -89,4 +80,7 @@ map Ь M
 map Б <
 map Ю >
 map Ё /|
-map ; $
+
+nmap <leader><leader>s :action KJumpAction<cr>
+nmap <leader><leader>w :action KJumpAction.Word0<cr>
+nmap <leader><leader>l :action KJumpAction.Line<cr>
