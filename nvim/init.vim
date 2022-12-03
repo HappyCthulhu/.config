@@ -31,32 +31,32 @@ filetype off                  " required
 
 " set the runtime path to include Vundle and initialize
 set rtp+=~/.vim/bundle/Vundle.vim
-call vundle#begin()
+"call vundle#begin()
 " alternatively, pass a path where Vundle should install plugins
 "call vundle#begin('~/some/path/here')
 
 " let Vundle manage Vundle, required
-Plugin 'VundleVim/Vundle.vim'
+"Plugin 'VundleVim/Vundle.vim'
 
 " The following are examples of different formats supported.
 " Keep Plugin commands between vundle#begin/end.
 " plugin on GitHub repo
-Plugin 'tpope/vim-fugitive'
+"Plugin 'tpope/vim-fugitive'
 " plugin from http://vim-scripts.org/vim/scripts.html
 " Plugin 'L9'
 " Git plugin not hosted on GitHub
-Plugin 'git://git.wincent.com/command-t.git'
+"Plugin 'git://git.wincent.com/command-t.git'
 " git repos on your local machine (i.e. when working on your own plugin)
 "Plugin 'file:///home/gmarik/path/to/plugin'
 " The sparkup vim script is in a subdirectory of this repo called vim.
 " Pass the path to set the runtimepath properly.
-Plugin 'rstacruz/sparkup', {'rtp': 'vim/'}
+"Plugin 'rstacruz/sparkup', {'rtp': 'vim/'}
 " Install L9 and avoid a Naming conflict if you've already installed a
 " different version somewhere else.
 " Plugin 'ascenator/L9', {'name': 'newL9'}
 
 " All of your Plugins must be added before the following line
-call vundle#end()            " required
+"call vundle#end()            " required
 filetype plugin indent on    " required
 " To ignore plugin indent changes, instead use:
 "filetype plugin on
@@ -83,8 +83,8 @@ endif
 "let g:XkbSwitchLib = '/usr/local/lib/libg3kbswitch.so'
 "let g:XkbSwitchIMappings = ['ru']
 
-let rumap = 'йцукенгшщзхъфывапролджэёячсмитьбюЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ;'
-let enmap = 'qwertyuiop[]asdfghjkl;''\zxcvbnm,.QWERTYUIOP{}ASDFGHJKL:"ZXCVBNM<>$' 
+let rumap = 'йцукенгшщзхъфывапролджэёячсмитьбюЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ'
+let enmap = 'qwertyuiop[]asdfghjkl;''\zxcvbnm,.QWERTYUIOP{}ASDFGHJKL:"ZXCVBNM<>' 
 let mapLen = strchars(rumap)
 let i = 0
 while i < mapLen
@@ -153,7 +153,10 @@ set ignorecase
 set hlsearch!
 "set noswapfile
 
-nnoremap <esc> :noh<return><esc>
+"nnoremap <esc> :noh<return><esc>
+
+" greatest remap ever
+xnoremap("<leader>p", "\"_dP")
 
 " Clear highlighting on escape in normal mode
 
@@ -168,21 +171,41 @@ let g:XkbSwitchIMappingsTrData = $HOME.'/opt/xkbswitch.tr'
 
 
 
-Plugin 'flazz/vim-colorschemes'
-Plugin 'tpope/vim-surround'
-Plugin 'google/vim-searchindex'
-Plugin 'dag/vim-fish'
-Plugin 'lyokha/vim-xkbswitch'
+
 let g:XkbSwitchEnabled = 1
 
-call plug#begin()
+call plug#begin(has('nvim') ? stdpath('data') . '/plugged' : '~/.vim/plugged')
 
 Plug 'glacambre/firenvim', { 'do': { _ -> firenvim#install(0) } }
 Plug 'mbbill/undotree'
 Plug 'Shougo/deoplete.nvim', { 'do': ':UpdateRemotePlugins' }
+Plug 'matveyt/neoclip'
+"Plug 'Neovim::Ext'
 
+Plug 'easymotion/vim-easymotion'
 
 call plug#end()
+
+" настройки easymotion
+let g:EasyMotion_do_mapping = 0 " Disable default mappings
+
+
+" Jump to anywhere you want with minimal keystrokes, with just one key binding.
+" `s{char}{label}`
+nmap s <Plug>(easymotion-overwin-f)
+" or
+" `s{char}{char}{label}`
+" Need one more keystroke, but on average, it may be more comfortable.
+nmap s <Plug>(easymotion-overwin-f2)
+
+" Turn on case-insensitive feature
+let g:EasyMotion_smartcase = 1
+
+" JK motions: Line motions
+map <Leader>j <Plug>(easymotion-j)
+map <Leader>k <Plug>(easymotion-k)
+
+
 set background=light
 set undofile
 " Autosave. Saves buffer on any change of data in it
@@ -205,3 +228,5 @@ let g:firenvim_config = {
     \ }
 \ }
 
+set relativenumber
+set number
