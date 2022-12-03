@@ -56,11 +56,11 @@ set -U fish_user_paths $PYENV_ROOT/bin $fish_user_paths
 pyenv init - | source
 
 alias brew="env PATH=(string replace (pyenv root)/shims '' \"\$PATH\") brew"
-alias ranger="/opt/ranger/ranger.py"
+#alias ranger="/opt/ranger/ranger.py"
 alias v="/usr/bin/vim"
 alias n="/usr/bin/nvim"
 alias c="/usr/bin/cat"
-alias b="/home/valera/.local/bin/bat"
+alias b="/usr/bin/bat"
 
 #if test -f /root/.autojump/share/autojump/autojump.fish; . /root/.autojump/share/autojump/autojump.fish; end
 
@@ -70,3 +70,6 @@ begin
         source $AUTOJUMP_PATH
     end
 end
+
+keychain --eval ~/.ssh/git | source
+keychain --eval ~/.ssh/gitlab | source
