@@ -7,8 +7,8 @@
 " подсветка парных символов (например, скобки)
 hi MatchParen cterm=bold ctermbg=Brown ctermfg=White
 
-" подсветка выделенного текста
-highlight Visual cterm=bold ctermbg=Brown ctermfg=NONE
+
+
 
 
 " Настройки табов для Python, согласно рекоммендациям
@@ -31,44 +31,6 @@ filetype off                  " required
 
 " set the runtime path to include Vundle and initialize
 set rtp+=~/.vim/bundle/Vundle.vim
-"call vundle#begin()
-" alternatively, pass a path where Vundle should install plugins
-"call vundle#begin('~/some/path/here')
-
-" let Vundle manage Vundle, required
-"Plugin 'VundleVim/Vundle.vim'
-
-" The following are examples of different formats supported.
-" Keep Plugin commands between vundle#begin/end.
-" plugin on GitHub repo
-"Plugin 'tpope/vim-fugitive'
-" plugin from http://vim-scripts.org/vim/scripts.html
-" Plugin 'L9'
-" Git plugin not hosted on GitHub
-"Plugin 'git://git.wincent.com/command-t.git'
-" git repos on your local machine (i.e. when working on your own plugin)
-"Plugin 'file:///home/gmarik/path/to/plugin'
-" The sparkup vim script is in a subdirectory of this repo called vim.
-" Pass the path to set the runtimepath properly.
-"Plugin 'rstacruz/sparkup', {'rtp': 'vim/'}
-" Install L9 and avoid a Naming conflict if you've already installed a
-" different version somewhere else.
-" Plugin 'ascenator/L9', {'name': 'newL9'}
-
-" All of your Plugins must be added before the following line
-"call vundle#end()            " required
-filetype plugin indent on    " required
-" To ignore plugin indent changes, instead use:
-"filetype plugin on
-"
-" Brief help
-" :PluginList       - lists configured plugins
-" :PluginInstall    - installs plugins; append `!` to update or just :PluginUpdate
-" :PluginSearch foo - searches for foo; append `!` to refresh local cache
-" :PluginClean      - confirms removal of unused plugins; append `!` to auto-approve removal
-"
-" see :h vundle for more details or wiki for FAQ
-" Put your non-Plugin stuff after this line
 
 
 if empty(glob('~/.vim/autoload/plug.vim'))
@@ -76,12 +38,6 @@ if empty(glob('~/.vim/autoload/plug.vim'))
     \ https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
   autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
 endif
-
-
-
-"let g:XkbSwitchEnabled = 1
-"let g:XkbSwitchLib = '/usr/local/lib/libg3kbswitch.so'
-"let g:XkbSwitchIMappings = ['ru']
 
 let rumap = 'йцукенгшщзхъфывапролджэёячсмитьбюЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ'
 let enmap = 'qwertyuiop[]asdfghjkl;''\zxcvbnm,.QWERTYUIOP{}ASDFGHJKL:"ZXCVBNM<>' 
@@ -98,24 +54,10 @@ endwhile
 
 map Ё \|
 cmap Ё \|
-"set keymap=russian-jcukenwin
-"set iminsert=0
-"set imsearch=0
+
 highlight lCursor guifg=NONE guibg=Cyan
 
 runtime! debian.vim
-
-" Vim will load $VIMRUNTIME/defaults.vim if the user does not have a vimrc.
-" This happens after /etc/vim/vimrc(.local) are loaded, so it will override
-" any settings in these files.
-" If you don't want that to happen, uncomment the below line to prevent
-" defaults.vim from being loaded.
-" let g:skip_defaults_vim = 1
-
-" Uncomment the next line to make Vim more Vi-compatible
-" NOTE: debian.vim sets 'nocompatible'.  Setting 'compatible' changes numerous
-" options, so any other options should be set AFTER setting 'compatible'.
-"set compatible
 
 " Vim5 and later versions support syntax highlighting. Uncommenting the next
 " line enables syntax highlighting by default.
@@ -127,12 +69,9 @@ endif
 " turn on this option as well
 "set background=dark
 
-" Uncomment the following to have Vim jump to the last position when
-" reopening a file
 
-" Uncomment the following to have Vim load indentation rules and plugins
-" according to the detected filetype.
-"filetype plugin indent on
+
+filetype plugin indent on "Vim load indentation rules and plugins according to the detected filetype.
 
 " The following are commented out as they cause vim to behave a lot
 " differently from regular Vi. They are highly recommended though.
@@ -162,18 +101,6 @@ xnoremap("<leader>p", "\"_dP")
 
 set langmap=ФИСВУАПРШОЛДЬТЩЗЙКЫЕГМЦЧНЯ;ABCDEFGHIJKLMNOPQRSTUVWXYZ,фисвуапршолдьтщзйкыегмцчня;abcdefghijklmnopqrstuvwxyz
 
-"syntax enable
-"filetype plugin indent on
-
-let g:XkbSwitchEnabled = 1
-
-let g:XkbSwitchIMappingsTrData = $HOME.'/opt/xkbswitch.tr'
-
-
-
-
-let g:XkbSwitchEnabled = 1
-
 call plug#begin(has('nvim') ? stdpath('data') . '/plugged' : '~/.vim/plugged')
 
 Plug 'glacambre/firenvim', { 'do': { _ -> firenvim#install(0) } }
@@ -181,10 +108,12 @@ Plug 'mbbill/undotree'
 Plug 'Shougo/deoplete.nvim', { 'do': ':UpdateRemotePlugins' }
 Plug 'matveyt/neoclip'
 "Plug 'Neovim::Ext'
-
+Plug 'bluz71/vim-nightfly-colors'
 Plug 'easymotion/vim-easymotion'
 
 call plug#end()
+
+colorscheme nightfly "must be after plugin installation section
 
 " настройки easymotion
 let g:EasyMotion_do_mapping = 0 " Disable default mappings
@@ -192,11 +121,11 @@ let g:EasyMotion_do_mapping = 0 " Disable default mappings
 
 " Jump to anywhere you want with minimal keystrokes, with just one key binding.
 " `s{char}{label}`
-nmap s <Plug>(easymotion-overwin-f)
+nmap <M-;> <Plug>(easymotion-overwin-f)
 " or
 " `s{char}{char}{label}`
 " Need one more keystroke, but on average, it may be more comfortable.
-nmap s <Plug>(easymotion-overwin-f2)
+nmap <M-;> <Plug>(easymotion-overwin-f2)
 
 " Turn on case-insensitive feature
 let g:EasyMotion_smartcase = 1
@@ -228,5 +157,8 @@ let g:firenvim_config = {
     \ }
 \ }
 
+" подсветка выделенного текста
+"highlight Visual cterm=bold ctermbg=Brown ctermfg=NONE
 set relativenumber
 set number
+set termguicolors 
