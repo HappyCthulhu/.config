@@ -430,7 +430,7 @@ exec_always --no-startup-id warpd
 #exec_always --no-startup-id betterlockscreen -w
 
 # set background
-exec_always --no-startup-id feh --bg-fill ~/Downloads/astronaut.jpg
+exec_always --no-startup-id feh --bg-fill ~/Downloads/Pictures/astronaut.jpg
 
 # dunst
 #exec_always --no-startup-id dunst -config ~/.config/dunst/dunstrc
