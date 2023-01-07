@@ -11,7 +11,7 @@ xnoremap p "_dP
 set ignorecase
 set hlsearch!
 set surround
-"nnoremap <esc> :noh<return><esc>
+nnoremap <esc> :noh<return><esc>
 
 
 
