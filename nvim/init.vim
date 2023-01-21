@@ -5,7 +5,7 @@
 " the value of the 'compatible' option.
 
 " подсветка парных символов (например, скобки)
-hi MatchParen cterm=bold ctermbg=Brown ctermfg=White
+"hi MatchParen cterm=bold ctermbg=Brown ctermfg=White
 
 
 
@@ -39,35 +39,6 @@ if empty(glob('~/.vim/autoload/plug.vim'))
   autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
 endif
 
-let rumap = 'йцукенгшщзхъфывапролджэёячсмитьбюЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ'
-let enmap = 'qwertyuiop[]asdfghjkl;''\zxcvbnm,.QWERTYUIOP{}ASDFGHJKL:"ZXCVBNM<>' 
-let mapLen = strchars(rumap)
-let i = 0
-while i < mapLen
-    let ruChar = matchstr(rumap, ".", byteidx(rumap, i))
-    let enChar = enmap[i]
-    "echo 'map '.ruChar.' '.enChar
-    execute 'map '.ruChar.' '.enChar
-    execute 'cmap '.ruChar.' '.enChar
-    let i += 1
-endwhile
-
-map Ё \|
-cmap Ё \|
-
-highlight lCursor guifg=NONE guibg=Cyan
-
-runtime! debian.vim
-
-" Vim5 and later versions support syntax highlighting. Uncommenting the next
-" line enables syntax highlighting by default.
-if has("syntax")
-  syntax on
-endif
-
-" If using a dark background within the editing area and syntax highlighting
-" turn on this option as well
-"set background=dark
 
 
 
@@ -99,7 +70,6 @@ xnoremap("<leader>p", "\"_dP")
 
 " Clear highlighting on escape in normal mode
 
-set langmap=ФИСВУАПРШОЛДЬТЩЗЙКЫЕГМЦЧНЯ;ABCDEFGHIJKLMNOPQRSTUVWXYZ,фисвуапршолдьтщзйкыегмцчня;abcdefghijklmnopqrstuvwxyz
 
 call plug#begin(has('nvim') ? stdpath('data') . '/plugged' : '~/.vim/plugged')
 
@@ -162,3 +132,107 @@ let g:firenvim_config = {
 set relativenumber
 set number
 set termguicolors 
+
+
+" ебаные попытки настроить работу nvim при смене раскладок:
+"
+" не работает поиск на русском
+let rumap = 'йцукенгшщзхъфывапролджэёячсмитьбюЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ'
+let enmap = 'qwertyuiop[]asdfghjkl;''\zxcvbnm,.QWERTYUIOP{}ASDFGHJKL:"ZXCVBNM<>' 
+let mapLen = strchars(rumap)
+let i = 0
+while i < mapLen
+    let ruChar = matchstr(rumap, ".", byteidx(rumap, i))
+    let enChar = enmap[i]
+    "echo 'map '.ruChar.' '.enChar
+    execute 'map '.ruChar.' '.enChar
+    execute 'cmap '.ruChar.' '.enChar
+    let i += 1
+endwhile
+
+" ни при каком варике не работают easymotion 
+" не работает ;
+"set langmap=ФИСВУАПРШОЛДЬТЩЗЙКЫЕГМЦЧНЯ;ABCDEFGHIJKLMNOPQRSTUVWXYZ,фисвуапршолдьтщзйкыегмцчня;abcdefghijklmnopqrstuvwxyz
+"map й q
+"map ц w
+"map у e
+"map к r
+"map е t
+"map н y
+"map г u
+"map ш i
+"map щ o
+"map з p
+"map ж ;
+"map х [
+"map ъ ]
+"map ф a
+"map ы s
+"map в d
+"map а f
+"map б ,
+"map п g
+"map р h
+"map о j
+"map л k
+"map д l
+"map э '
+"map ё \
+"map я z
+"map ч x
+"map с c
+"map м v
+""map и ;
+"map т n
+"map ь m
+"map ю .
+"map Й Q
+"map Ц W
+"map У E
+"map К R
+"map Е T
+"map Н Y
+"map Г U
+"map Ш I
+"map Щ O
+"map З P
+"map Х {
+"map Ъ }
+"map Ф A
+"map Ы S
+"map В D
+"map А F
+"map П G
+"map Р H
+"map О J
+"map Л K
+"map Д L
+"map Э "
+"map Я Z
+"map Ч X
+"map С C
+"map М V
+"map И B
+"map Т N
+"map Ь M
+"map Б <
+"map Ю >
+"map Ё /|
+"map Ж :
+
+"set langmap=ж;;
+"set langmap=йцукенгшщзхъфывапролджэячсмитьбю/ЙЦУКЕHГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ/;qwertyuiop[]asdfghjkl;'zxcvbnm,./QWERTYUIOP[]ASDFGHJKL:'ZXCVBNM,./
+
+"highlight Cursor guifg=NONE guibg=Cyan
+
+"runtime! debian.vim
+
+" Vim5 and later versions support syntax highlighting. Uncommenting the next
+" line enables syntax highlighting by default.
+"if has("syntax")
+"  syntax on
+"endif
+
+" If using a dark background within the editing area and syntax highlighting
+" turn on this option as well
+"set background=dark
