@@ -50,12 +50,8 @@ set -g direnv_fish_mode eval_on_arrow
 set LS_COLORS 'ow=01;30;46:*.py=38;5;175:*.json=38;5;222:*.zip=38;5;43:*.gz=38;5;43:*.deb=38;5;43:*.xz=38;5;43:*.xz=38;5;43:*.pdf=38;5;203:*.txt=38;5;203:*.docx=38;5;203:*.html=38;5;203:*.xlxs=38;5;203'
 # прикольный красный: 38;5;203
 
-set -Ux PYENV_ROOT $HOME/.pyenv
-set -U fish_user_paths $PYENV_ROOT/bin $fish_user_paths
 
-pyenv init - | source
 
-alias brew="env PATH=(string replace (pyenv root)/shims '' \"\$PATH\") brew"
 alias rm='rm -iv'
 alias cp='cp -i'
 alias mv='mv -i'
@@ -65,11 +61,21 @@ alias n="/usr/bin/nvim"
 alias sn="sudo /usr/bin/nvim"
 alias c="/usr/bin/cat"
 alias b="/usr/bin/bat"
+alias mkdir="mkdir -v"
+alias m="mkdir -v"
+alias mv="mv -v"
+alias rg="rg -i"
+alias t="touch"
 
 alias ..='cd ..'
 alias ...='cd ../..'
 alias ....='cd ../../..'
 alias .....='cd ../../../..'
+
+alias gchb="git checkout -b"
+alias gco="git commit"
+alias gst="git status"
+alias gsw="git switch"
 
 #if test -f /root/.autojump/share/autojump/autojump.fish; . /root/.autojump/share/autojump/autojump.fish; end
 
@@ -80,5 +86,6 @@ begin
     end
 end
 
-keychain --eval ~/.ssh/git | source
-keychain --eval ~/.ssh/gitlab | source
+
+set --export PYTHONPATH /bin/python3.11
+set python /bin/python3.11
