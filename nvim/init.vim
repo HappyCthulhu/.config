@@ -236,3 +236,8 @@ endwhile
 " If using a dark background within the editing area and syntax highlighting
 " turn on this option as well
 "set background=dark
+
+
+
+" Split line
+nnoremap S :keeppatterns substitute/\s*\%#\s*/\r/e <bar> normal! ==<CR>
