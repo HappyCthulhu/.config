@@ -1,0 +1,2 @@
+# needed to be launched with sudo
+echo 'uinput' >> /etc/modules-load.d/modules.conf

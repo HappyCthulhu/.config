@@ -1,0 +1,12 @@
+- keyboards: [ "AT Translated Set 2 keyboard" ]
+
+  keymap:
+    capslock: esc
+    esc: rightalt 
+  layers:
+    - modifiers: ['esc'] 
+      keymap:
+        j: down
+        h: left
+        k: up
+        l: right
