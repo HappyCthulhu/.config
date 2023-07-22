@@ -80,7 +80,7 @@ alias gsw="git switch"
 alias gp="git pull"
 
 #if test -f /root/.autojump/share/autojump/autojump.fish; . /root/.autojump/share/autojump/autojump.fish; end
-
+#
 #begin
 #    set --local AUTOJUMP_PATH $HOME/.autojump/share/autojump/autojump.fish
 #    if test -e $AUTOJUMP_PATH
@@ -90,9 +90,10 @@ alias gp="git pull"
 
 
 set --export PYTHONPATH /bin/python3.11
-set python /bin/python3.11
-set -U Z_CMD "z"
+#set python /bin/python3.11
+#set -U Z_CMD "z"
 if test -f /home/valera/.autojump/share/autojump/autojump.fish; . /home/valera/.autojump/share/autojump/autojump.fish; end
 set EDITOR nvim
-pyenv init - | source
+#autojump
+#pyenv init - | source
 #tmux
