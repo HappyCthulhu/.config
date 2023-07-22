@@ -3,7 +3,7 @@ Description=Keyboard keycode mapping daemon supporting layered configuration
 
 [Service]
 Type=simple
-ExecStart=sudo kbct remap --config /home/valera/.config/kbct.yaml
+ExecStart=sudo kbct remap --config /home/valera/.config/kbct/kbct.yaml
 
 Restart=always
 

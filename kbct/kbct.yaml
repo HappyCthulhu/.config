@@ -2,7 +2,7 @@
 
   keymap:
     capslock: esc
-    esc: rightalt 
+    esc: fn 
   layers:
     - modifiers: ['esc'] 
       keymap:

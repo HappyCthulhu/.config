@@ -60,7 +60,7 @@ bindsym $mod+z exec --no-startup-id morc_menu
 
 exec --no-startup-id volumeicon
 exec google-chrome-stable
-exec pycharm
+#exec pycharm
 exec warpd
 bindsym $mod+Ctrl+m exec terminal -e 'alsamixer'
 #exec --no-startup-id pulseaudio
