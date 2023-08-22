@@ -152,6 +152,7 @@ bindsym $mod+Shift+b move container to workspace back_and_forth; workspace back_
 
 # toggle fullscreen mode for the focused container
 bindsym $mod+f fullscreen toggle
+bindsym $mod+Cyrillic_a fullscreen toggle
 
 # change container layout (stacked, tabbed, toggle split)
 bindsym $mod+s layout stacking
