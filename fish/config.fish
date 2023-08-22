@@ -78,6 +78,7 @@ alias gco="git commit"
 alias gst="git status"
 alias gsw="git switch"
 alias gp="git pull"
+alias sp="sudo pacman"
 
 #if test -f /root/.autojump/share/autojump/autojump.fish; . /root/.autojump/share/autojump/autojump.fish; end
 #
