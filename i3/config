@@ -32,8 +32,9 @@ bindsym $mod+Return exec alacritty
 # kill focused window
 bindsym $mod+BackSpace kill
 
-# start program launcher
-#bindsym $mod+d exec --no-startup-id dmenu_recency
+# connect/disconnect airpods
+bindsym $mod+Shift+semicolon exec manage_airpods
+bindsym $mod+Shift+Cyrillic_zhe exec manage_airpods
 
 # copyq
 bindsym --release $mod+i exec copyq toggle
@@ -41,6 +42,17 @@ bindsym --release $mod+i exec copyq toggle
 # startup google-chrome
 bindsym --release $mod+g exec google-chrome-stable
 bindsym --release $mod+Cyrillic_pe exec google-chrome-stable
+
+# use pactl to adjust volume in PulseAudio.
+set $refresh_i3status killall -SIGUSR1 i3status
+bindsym --release XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +2% && $refresh_i3status
+bindsym --release XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -2% && $refresh_i3status
+bindsym --release XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
+bindsym --release XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
+bindsym --release $mod+F11 exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -2%
+bindsym --release $mod+F12 exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +2%
+bindsym --release $mod+Shift+F11 exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -10%
+bindsym --release $mod+Shift+F12 exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +10%
 
 # rofi 
 ## start window
@@ -58,7 +70,6 @@ bindsym $mod+z exec --no-startup-id morc_menu
 ## sound-section - DO NOT EDIT if you wish to automatically upgrade Alsa -> Pulseaudio later! ##
 ################################################################################################
 
-exec --no-startup-id volumeicon
 exec google-chrome-stable
 #exec pycharm
 exec warpd
@@ -415,35 +426,56 @@ workspace 10 output HDMI-0
 workspace 11 output HDMI-0
 
 # Start i3bar to display a workspace bar (plus the system information i3status if available)
+
 bar {
-	i3bar_command i3bar
-	status_command i3status
-	position bottom
-
-## please set your primary output first. Example: 'xrandr --output eDP1 --primary'
-tray_output primary
-#	tray_output eDP1
-
-
-
-	bindsym button4 nop
-	bindsym button5 nop
-#   font xft:URWGothic-Book 11
-	strip_workspace_numbers yes
+	tray_output eDP
+	position top
+    
+    font pango:Hack 11
+#	status_command /home/valera/.local/bin/bumblebee-status/bumblebee-status \
+	status_command bumblebee-status \
+        -m layout \
+        -m dunst \
+        -m caffeine \
+        -m pulseout \
+        -m pulsein \
+        -m battery \
+        -m time \
+        -m date \
+        -m nic \
+        -m disk:root \
+        -m cpu \
+        -m memory \
+        -m ping \
+        -m progress \
+        -m publicip \
+        -m speedtest \
+		-p root.path=/ \
+        -p time.format="%H:%M" \
+        -p date.format="%a, %-d %-m" date.left-click="zenity --calendar" \
+        -p battery.device="BAT0" \
+        -p nic.exclude="lo,enp0s25," \
+        -p nic.format="{ssid} {ip}" \
+        -p memory.format="{percent:05.02f}%" \
+        -p disk.format="{left}" \
+		-t nord-powerline
+        #-p nic.exclude="lo,enp0s25,docker0,br-0e4b347152f3" \
 
     colors {
-        background #222D31
-        statusline #F9FAF9
-        separator  #454947
+    background #2f343f
+    # statusline старого цвета. Нужно заменить, когда цвет шрифта i3status изменю
+    statusline #ffffff
+    separator #4b5262
 
-#                      border  backgr. text
-        focused_workspace  #F9FAF9 #16a085 #292F34
-        active_workspace   #595B5B #353836 #FDF6E3
-        inactive_workspace #595B5B #222D31 #EEE8D5
-        binding_mode       #16a085 #2C2C2C #F9FAF9
-        urgent_workspace   #16a085 #FDF6E3 #E5201D
+    # colour of border, background, and text
+    focused_workspace   #2f343f #4779e6 #d8dee8
+    active_workspace    #2f343f #bf616a #d8dee8
+    inactive_workspace  #2f343f #2f343f #d8dee8
+    urgent_workspace    #2f343f #ebcb8b #2f343f
     }
+
 }
+
 
 # hide/unhide i3status bar
 #bindsym $mod+m bar mode toggle
