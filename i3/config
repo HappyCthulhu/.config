@@ -39,6 +39,18 @@ bindsym $mod+Shift+Cyrillic_zhe exec manage_airpods
 # copyq
 bindsym --release $mod+i exec copyq toggle
 
+# previous copied text
+bindsym $mod+Shift+p exec copyq_get previous
+bindsym $mod+Shift+Cyrillic_ze exec copyq_get previous
+
+# next copied text
+bindsym $mod+Shift+n exec copyq_get next
+bindsym $mod+Shift+Cyrillic_te exec copyq_get next
+
+# next copied text
+bindsym $mod+Shift+c exec copyq_current
+bindsym $mod+Shift+Cyrillic_es exec copyq_current
+
 # startup google-chrome
 bindsym --release $mod+g exec google-chrome-stable
 bindsym --release $mod+Cyrillic_pe exec google-chrome-stable
@@ -446,7 +458,6 @@ bar {
         -m disk:root \
         -m cpu \
         -m memory \
-        -m ping \
         -m progress \
         -m publicip \
         -m speedtest \
