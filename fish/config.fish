@@ -90,11 +90,11 @@ alias sp="sudo pacman"
 #end
 
 
-set --export PYTHONPATH /bin/python3.11
+#set --export PYTHONPATH /bin/python3.11
 #set python /bin/python3.11
 #set -U Z_CMD "z"
 if test -f /home/valera/.autojump/share/autojump/autojump.fish; . /home/valera/.autojump/share/autojump/autojump.fish; end
 set EDITOR nvim
 #autojump
-#pyenv init - | source
-#tmux
+pyenv init - | source
+tmux
