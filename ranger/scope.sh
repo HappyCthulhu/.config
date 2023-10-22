@@ -93,6 +93,11 @@ case "$extension" in
         try lynx   -dump "$path" && { dump | trim | fmt -s -w $width; exit 4; }
         try elinks -dump "$path" && { dump | trim | fmt -s -w $width; exit 4; }
         ;; # fall back to highlight/cat if the text browsers fail
+    # JSON
+    json)
+        echo "scope.sh was run" >> ~/scope_debug.log
+        jq --color-output . "${FILE_PATH}" && exit 5;;
+        ;;
 esac
 
 case "$mimetype" in
@@ -117,5 +122,7 @@ case "$mimetype" in
         # Use sed to remove spaces so the output fits into the narrow window
         try mediainfo "$path" && { dump | trim | sed 's/  \+:/: /;';  exit 5; } || exit 1;;
 esac
+
+
 
 exit 1

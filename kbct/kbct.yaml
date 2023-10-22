@@ -3,6 +3,7 @@
   keymap:
     capslock: esc
     esc: fn 
+
   layers:
     - modifiers: ['esc'] 
       keymap:

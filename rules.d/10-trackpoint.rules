@@ -1,7 +1,10 @@
 ACTION=="add",
-SUBSYSTEM=="input",
+KERNEL=="serio1"
+SUBSYSTEM=="serio"
+DRIVERS="psmouse"
 ATTR{name}=="TPPS/2 Elan TrackPoint",
-ATTR{device/sensitivity}="240",
-ATTR{device/speed}="200",
-#ATTR{device/inertia}="6",
-ATTR{device/press_to_select}="1"
+ATTR{protocol}="TPPS/2",
+ATTR{rate}="10",
+ATTR{resolution}="10"
+ATTR{sensitivity}="100"
+ATTR{device/speed}="1"
