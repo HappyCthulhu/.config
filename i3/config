@@ -83,6 +83,7 @@ bindsym $mod+z exec --no-startup-id morc_menu
 ################################################################################################
 
 exec google-chrome-stable
+exec /opt/google/chrome/google-chrome --profile-directory=Default --app-id=majiogicmcnmdhhlgmkahaleckhjbmlk
 #exec pycharm
 exec warpd
 bindsym $mod+Ctrl+m exec terminal -e 'alsamixer'
@@ -173,6 +174,7 @@ bindsym $mod+Shift+Right move right
 # workspace back and forth (with/without active container)
 workspace_auto_back_and_forth yes
 bindsym $mod+b workspace back_and_forth
+bindsym $mod+Cyrillic_i workspace back_and_forth
 bindsym $mod+Shift+b move container to workspace back_and_forth; workspace back_and_forth
 
 # split in horizontal orientation
@@ -361,7 +363,8 @@ bindsym $mod+c [con_mark="notion"] scratchpad show
 #bindsym $mod+Cyrillic_em [con_mark="notion" ] scratchpad show
 
 
-for_window [title="tg_scratch"] mark "tg" move scratchpad; resize set 50% 50%; move position center center 
+for_window [title="Telegram Web"] mark "tg" move scratchpad; resize set 50% 50%; move position center center 
+#for_window [title="tg_scratch"] mark "tg" move scratchpad; resize set 50% 50%; move position center center 
 bindsym $mod+t [con_mark="tg" ] scratchpad show
 bindsym $mod+Cyrillic_ie [con_mark="tg" ] scratchpad show
 
@@ -433,13 +436,15 @@ exec --no-startup-id blueman-applet
 exec --no-startup-id xfce4-power-manager
 exec --no-startup-id pamac-tray
 exec --no-startup-id autorandr -c && feh --bg-scale ~/Pictures/wallpaper.jpg
-exec --no-startup-id copyq &
+exec --no-startup-id copyq
 #exec --no-startup-id clipit
 exec_always --no-startup-id start_conky_maia 
 # exec --no-startup-id start_conky_green
-exec --no-startup-id xautolock -time 10 -locker "setxkbmap us;betterlockscreen -l --blur 1 --show-layout"
+#exec --no-startup-id xautolock -time 10 -locker "setxkbmap us;betterlockscreen -l --blur 1 --show-layout"
+exec --no-startup-id xautolock -time 10 -locker "setxkbmap us; dm-tool switch-to-greeter"
 exec_always --no-startup-id ff-theme-util
 exec_always --no-startup-id fix_xcursor
+exec_always --no-startup-id cpu_alert.sh
 
 # Color palette used for the terminal ( ~/.Xresources file )
 # Colors are gathered based on the documentation:
