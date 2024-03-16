@@ -364,7 +364,7 @@ bindsym $mod+c [con_mark="notion"] scratchpad show
 
 
 for_window [title="Telegram Web"] mark "tg" move scratchpad; resize set 50% 50%; move position center center 
-#for_window [title="tg_scratch"] mark "tg" move scratchpad; resize set 50% 50%; move position center center 
+for_window [title="tg_scratch"] mark "tg" move scratchpad; resize set 50% 50%; move position center center 
 bindsym $mod+t [con_mark="tg" ] scratchpad show
 bindsym $mod+Cyrillic_ie [con_mark="tg" ] scratchpad show
 
@@ -429,22 +429,25 @@ mode "resize" {
 
 # Autostart applications
 exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
-exec --no-startup-id nitrogen --restore; sleep 1; picom --config ~/.config/picom/picom.conf
 exec --no-startup-id manjaro-hello
 exec --no-startup-id nm-applet
 exec --no-startup-id blueman-applet
-exec --no-startup-id xfce4-power-manager
+# exec --no-startup-id xfce4-power-manager
+# таймаут экрана задается через xset, чтоб bumblestatus мог контролировать включение/отключение затухания экрана с помощью xdg-screensaver
+exec --no-startup-id xset dpms 600 600 600 
 exec --no-startup-id pamac-tray
-exec --no-startup-id autorandr -c && feh --bg-scale ~/Pictures/wallpaper.jpg
 exec --no-startup-id copyq
+
 #exec --no-startup-id clipit
 exec_always --no-startup-id start_conky_maia 
 # exec --no-startup-id start_conky_green
 #exec --no-startup-id xautolock -time 10 -locker "setxkbmap us;betterlockscreen -l --blur 1 --show-layout"
-exec --no-startup-id xautolock -time 10 -locker "setxkbmap us; dm-tool switch-to-greeter"
+#exec --no-startup-id xautolock -time 10 -locker "setxkbmap us; dm-tool switch-to-greeter"
+exec_always --no-startup-id nitrogen --restore; sleep 1; picom --config ~/.config/picom/picom.conf
 exec_always --no-startup-id ff-theme-util
 exec_always --no-startup-id fix_xcursor
 exec_always --no-startup-id cpu_alert.sh
+exec_always --no-startup-id autorandr -c && feh --bg-scale ~/Pictures/wallpaper.jpg
 
 # Color palette used for the terminal ( ~/.Xresources file )
 # Colors are gathered based on the documentation:
@@ -486,20 +489,15 @@ bindsym $mod+space exec i3-keyboard-layout cycle us ru
 
 
 
-# Workspace configuration for DP-0
 workspace 0 output eDP
 workspace 1 output eDP
-
-# Workspace configuration for DP-0
-workspace 2 output DP-0
-workspace 3 output DP-0
-workspace 4 output DP-0
-workspace 5 output DP-0
-workspace 6 output DP-0
-workspace 7 output DP-0
-
-# Workspace configuration for HDMI-0
-workspace 8 output HDMI-A-0
+workspace 2 output DisplayPort-0
+workspace 3 output DisplayPort-0
+workspace 4 output DisplayPort-0
+workspace 5 output DisplayPort-0
+workspace 6 output DisplayPort-0
+workspace 7 output DisplayPort-1
+workspace 8 output DisplayPort-1
 workspace 9 output HDMI-A-0
 workspace 10 output HDMI-A-0
 workspace 11 output HDMI-A-0
@@ -514,6 +512,7 @@ bar {
     font pango:Hack 11
 #	status_command /home/valera/.local/bin/bumblebee-status/bumblebee-status \
 	status_command bumblebee-status \
+        -m xrandr \
         -m layout \
         -m dunst \
         -m caffeine \
