@@ -30,7 +30,7 @@ function fish_user_key_bindings
     bind -M insert \ef forward-word
     bind \ef forward-word
 
-    bind \cr -M insert peco_select_history
+    #    bind \cr -M insert peco_select_history
 
     bind -M insert \cn ranger
     bind \cn ranger
@@ -43,7 +43,7 @@ function fish_user_key_bindings
 
 end
 
-#direnv hook fish | source
+direnv hook fish | source
 #set -g direnv_fish_mode eval_on_arrow
 
 
@@ -68,6 +68,8 @@ alias mv="mv -v"
 alias rg="rg -i"
 alias t="touch"
 
+#alias xc="xclip -sel c"
+
 alias ..='cd ..'
 alias ...='cd ../..'
 alias ....='cd ../../..'
@@ -79,6 +81,9 @@ alias gst="git status"
 alias gsw="git switch"
 alias gp="git pull"
 alias sp="sudo pacman"
+alias dr="dragon -a -x"
+
+alias laz="lazydocker"
 
 #if test -f /root/.autojump/share/autojump/autojump.fish; . /root/.autojump/share/autojump/autojump.fish; end
 #
@@ -98,3 +103,15 @@ set EDITOR nvim
 #autojump
 pyenv init - | source
 tmux
+#tmux attach-session -t default || tmux new-session -s default
+mcfly init fish | source
+set -gx MCFLY_KEY_SCHEME vim
+export MCFLY_FUZZY=2
+export MCFLY_RESULTS=100
+set -gx MCFLY_PROMPT "❯"
+
+set SDL_VIDEODRIVER wayland
+set _JAVA_AWT_WM_NONREPARENTING 1
+set QT_QPA_PLATFORM wayland
+set XDG_CURRENT_DESKTOP sway
+set XDG_SESSION_DESKTOP sway
