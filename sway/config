@@ -1,14 +1,7 @@
-# i3 config file (v4)
-# Please see http://i3wm.org/docs/userguide.html for a complete reference!
+# Sway config file 
 
 # Set mod key (Mod1=<Alt>, Mod4=<Super>)
 set $mod Mod4
-
-# Активация затухания при простое
-exec swayidle -w \
-    timeout 300 'swaymsg "output * dpms off"' \
-    resume 'swaymsg "output * dpms on"' \
-    before-sleep 'swaymsg "output * dpms off"'
 
 
 # set default desktop layout (default is tiling)
@@ -18,13 +11,37 @@ exec swayidle -w \
 default_border pixel 2
 default_floating_border normal
 
+#assign [app_id="google-chrome"] workspace number 4
+
 # Hide borders
 hide_edge_borders none
 
+# language layout
+input * {
+    xkb_layout us,ru
+    xkb_options grp:win_space_toggle
+}
+
 # change borders
-bindsym $mod+u border none
+#bindsym $mod+u border none
 bindsym $mod+y border pixel 1
+
+# Enable airpods buttons support in every app
+bindsym XF86AudioPlay exec playerctl play-pause
+
+
 #bindsym $mod+n border normal
+
+
+input "type:pointer" {
+	left_handed disabled
+    tap enabled
+    natural_scroll disabled
+    dwt enabled
+    accel_profile "flat" # disable mouse acceleration (enabled by default; to set it manually, use "adaptive" instead of "flat")
+    pointer_accel 0.7 # set mouse sensitivity (between -1 and 1)
+}
+
 
 # Font for window titles. Will also be used by the bar unless a different font
 # is used in the bar {} block below.
@@ -81,7 +98,7 @@ bindsym $mod+o exec rofi -show window
 bindsym $mod+Cyrillic_shcha exec rofi -show window
 
 ## choose Wifi/VPN
-bindsym $mod+Shift+m exec networkmanager_dmenu 
+bindsym $mod+Shift+m exec nmcli dev wifi rescan && networkmanager_dmenu 
 bindsym $mod+Shift+Cyrillic_softsign exec networkmanager_dmenu 
 
 
@@ -170,12 +187,12 @@ bindsym $mod+Mod1+Cyrillic_o focus output down
 
 # switch move windows between workspaces
 ## next workspace
-bindsym --release $mod+n workspace next
-bindsym --release $mod+Cyrillic_te workspace next
+bindsym $mod+n workspace next
+bindsym $mod+Cyrillic_te workspace next
 bindsym --release $mod+Right workspace next
 ## previous workspace
 bindsym $mod+p workspace prev
-bindsym --release $mod+Cyrillic_ze workspace prev 
+bindsym $mod+Cyrillic_ze workspace prev 
 bindsym --release $mod+Left workspace prev
 
 
@@ -217,7 +234,8 @@ bindsym $mod+e layout toggle split
 bindsym $mod+Shift+space floating toggle
 
 # change focus between tiling / floating windows
-#bindsym $mod+space focus mode_toggle
+bindsym $mod+o+Mod1 focus mode_toggle
+
 
 # toggle sticky
 bindsym $mod+Shift+s sticky toggle
@@ -386,10 +404,11 @@ for_window [class="Xfburn"] floating enable
 
 #for_window [title="Telegram Web"] mark "tg" move scratchpad; resize set 50% 50%; move position center center 
 #for_window [title="Telegram Web - Google Chrome"] mark "tg"; move scratchpad; resize set 50% 50%; move position center center 
-for_window [title="Telegram Web"] mark "tg"; move scratchpad; resize set 50% 50%; move position center center 
+for_window [app_id="chrome-web.telegram.org__k_-Default"] mark "tg"; move scratchpad; resize set 50% 50%; move position center center 
 # директория с Chrome Apps: ~/.local/share/applications 
-bindsym $mod+t [con_mark="tg" ] scratchpad show
-bindsym $mod+Cyrillic_ie [con_mark="tg" ] scratchpad show
+#bindsym $mod+t [con_mark="tg" ] scratchpad show
+bindsym $mod+t exec launch_tg.sh
+bindsym $mod+Cyrillic_ie exec launch_tg.sh
 
 
 for_window [title="vk_scratch"] mark "vk"; move scratchpad; resize set 50 ppt 50 ppt, move position center 
@@ -405,8 +424,10 @@ bindsym $mod+Escape reload
 # restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
 bindsym $mod+Shift+r restart
 
-# exit i3 (logs you out of your X session)
-bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -b 'Yes, exit i3' 'i3-msg exit'"
+# exit sway (logs you out of your Wayland session)
+bindsym --to-code $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+
+bindsym --to-code $mod+Shift+e+v exec swaymsg exit
 
 # Set shut down, restart and locking features
 bindsym $mod+0 mode "$mode_system"
@@ -464,6 +485,14 @@ exec --no-startup-id copyq
 exec  kanshi -c ~/.config/kanshi/config
 exec --no-startup-id dunst -conf ~/.config/dunst/dunstrc
 exec ~/.azotebg
+exec blueman-applet
+exec bluetoothctl power on
+exec switch_mons_layout.py -d
+
+# Активация затухания при простое
+# exec swayidle -w timeout 300 'swaymsg "output * dpms off"' resume 'swaymsg "output * dpms on"' before-sleep 'swaymsg "output * dpms off"'
+
+
 
 # trying to fix flameshot
 exec systemctl --user import-environment DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP
@@ -526,6 +555,7 @@ exec_always "export WAYLAND_DISPLAY=wayland-1"
 bindsym Ctrl+Shift+7 exec slurp | grim -g - - | swappy -f -
 bindsym Ctrl+Shift+6 exec setxkbmap "us" && flameshot gui
 
+bindsym $mod+u exec switch_layout.sh -s
 
 # change language layout
 #exec_always --no-startup-id setxkbmap -layout us,ru -option grp:switch,grp:win_space_toggle
@@ -535,12 +565,12 @@ bindsym Ctrl+Shift+6 exec setxkbmap "us" && flameshot gui
 
 workspace 0 output eDP
 workspace 1 output eDP
-workspace 2 output DP-2
-workspace 3 output DP-2
+workspace 2 output DP-1
+workspace 3 output DP-1
 workspace 4 output DP-1
 workspace 5 output DP-1
-workspace 6 output DP-1
-workspace 7 output DP-1
+workspace 6 output DP-2
+workspace 7 output DP-2
 workspace 8 output HDMI-A-1
 workspace 9 output HDMI-A-1
 workspace 10 output HDMI-A-1
@@ -626,7 +656,3 @@ mode "$mode_gaps_outer" {
 #exec_always --no-startup-id timedatectl set-ntp true
 
 
-input * {
-    xkb_layout us,ru
-    xkb_options grp:win_space_toggle
-}
