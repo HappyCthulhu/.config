@@ -81,7 +81,7 @@ alias gst="git status"
 alias gsw="git switch"
 alias gp="git pull"
 alias sp="sudo pacman"
-alias dr="dragon -a -x"
+alias rd="ripdrag -a -x -n"
 
 alias laz="lazydocker"
 
@@ -113,5 +113,40 @@ set -gx MCFLY_PROMPT "❯"
 set SDL_VIDEODRIVER wayland
 set _JAVA_AWT_WM_NONREPARENTING 1
 set QT_QPA_PLATFORM wayland
-set XDG_CURRENT_DESKTOP sway
+#set XDG_CURRENT_DESKTOP sway
 set XDG_SESSION_DESKTOP sway
+#set -x WAYLAND_DISPLAY wayland-1
+
+# Получаем ID текущего пользователя
+set user_id (id -u)
+
+# Пути к возможным сокетам Wayland
+set socket_path_0 /run/user/$user_id/wayland-0
+set socket_path_1 /run/user/$user_id/wayland-1
+
+# Проверяем сокеты и устанавливаем WAYLAND_DISPLAY соответственно
+if test -e $socket_path_0
+    set -x WAYLAND_DISPLAY wayland-0
+    # "WAYLAND_DISPLAY set to wayland-0 because the Wayland socket wayland-0 exists."
+else if test -e $socket_path_1
+    set -x WAYLAND_DISPLAY wayland-1
+    # "WAYLAND_DISPLAY set to wayland-1 because the Wayland socket wayland-1 exists."
+else
+    # "No Wayland socket found. WAYLAND_DISPLAY is not set."
+end
+
+atuin init fish | source
+#atuin init fish --disable-up-arrow | source
+
+# Всегда экспортируем DISPLAY, подхваченный от оболочки
+if test -z "$DISPLAY"
+    # Sway/Hyprland обычно стартует XWayland на :0
+    set -x DISPLAY :0
+end
+
+# Указываем на файл с MIT-MAGIC-COOKIE (тот же, что создаёт Sway)
+if test -z "$XAUTHORITY"
+    set -x XAUTHORITY $HOME/.Xauthority
+end
+
+set -gx PATH /opt/postgresql15/bin $PATH
