@@ -1,4 +1,5 @@
 #!/usr/bin/env sh
+path="$1"; width="$2"; height="$3"; cached="$4"; preview_images="$5"
 # ranger supports enhanced previews.  If the option "use_preview_script"
 # is set to True and this file exists, this script will be called and its
 # output is displayed in ranger.  ANSI color codes are supported.
@@ -114,8 +115,19 @@ case "$mimetype" in
         try safepipe pygmentize -f ${pygmentize_format} "$path" && { dump | trim; exit 5; }
         exit 2;;
     # Ascii-previews of images:
-    image/*)
-        img2txt --gamma=0.6 --width="$width" "$path" && exit 4 || exit 1;;
+    # Ascii-превью картинок через chafa
+    case "$mimetype" in
+      image/*)
+        # рисуем через ueberzugpp
+        ueberzug layer --silent <<EOF
+    {"action":"add",
+     "identifier":"preview",
+     "path":"${path}",
+     "x":0,"y":0,
+     "max_width":${width},"max_height":${height}}
+    EOF
+        exit 6;;
+    esac
     # Display information about media files:
     video/* | audio/*)
         exiftool "$path" && exit 5

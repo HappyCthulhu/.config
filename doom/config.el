@@ -116,4 +116,8 @@ See URL `http://pypi.python.org/pypi/ruff'."
   :hook (python-mode . (lambda ()
                          (setq flycheck-checker 'python-mypy))))
 
-;; :hook (flycheck-mode . flycheck-pycheckers-setup))
+(use-package! lsp-bridge
+  :config
+  (setq lsp-bridge-enable-log nil)
+  (setq lsp-bridge-python-lsp-server "ruff")
+  (global-lsp-bridge-mode))

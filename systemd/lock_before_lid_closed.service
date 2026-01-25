@@ -7,7 +7,8 @@ User=valera
 Type=forking
 Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
 Environment=DISPLAY=:0
-ExecStart=/usr/bin/i3exit lock
+Environment=XDG_SEAT_PATH=/org/freedesktop/DisplayManager/Seat0
+ExecStart=/usr/bin/dm-tool switch-to-greeter
 
 [Install]
 WantedBy=sleep.target

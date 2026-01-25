@@ -67,6 +67,8 @@ alias m="mkdir -v"
 alias mv="mv -v"
 alias rg="rg -i"
 alias t="touch"
+alias wlc="wl-copy"
+alias wlp="wl-paste --type text/plain"
 
 #alias xc="xclip -sel c"
 
@@ -150,3 +152,16 @@ if test -z "$XAUTHORITY"
 end
 
 set -gx PATH /opt/postgresql15/bin $PATH
+#alias zed="zeditor"
+#alias zed="zeditor"
+
+string match -q "$TERM_PROGRAM" "kiro" and . (kiro --locate-shell-integration-path fish)
+set -x BROWSER brave-browser
+
+set ACCESSIBILITY_ENABLED 1
+set GTK_MODULES gail:atk-bridge
+set OOO_FORCE_DESKTOP gnome
+set GNOME_ACCESSIBILITY 1
+set QT_ACCESSIBILITY 1
+set QT_LINUX_ACCESSIBILITY_ALWAYS_ON 1
+

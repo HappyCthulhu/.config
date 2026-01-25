@@ -77,13 +77,23 @@ Plug 'glacambre/firenvim', { 'do': { _ -> firenvim#install(0) } }
 Plug 'mbbill/undotree'
 Plug 'Shougo/deoplete.nvim', { 'do': ':UpdateRemotePlugins' }
 Plug 'matveyt/neoclip'
-"Plug 'Neovim::Ext'
-Plug 'bluz71/vim-nightfly-colors'
 Plug 'easymotion/vim-easymotion'
+"Plug 'Neovim::Ext'
+Plug 'iamcco/markdown-preview.nvim', { 'do': 'cd app && npx --yes yarn install' }
+Plug 'subnut/nvim-ghost.nvim'
+
+
+"""Themes
+Plug 'bluz71/vim-nightfly-colors'
+Plug 'navarasu/onedark.nvim'
+Plug 'bluz71/vim-moonfly-colors', { 'as': 'moonfly' }
+
 
 call plug#end()
 
-colorscheme nightfly "must be after plugin installation section
+"colorscheme nightfly "must be after plugin installation section
+"colorscheme onedark
+colorscheme moonfly
 
 " настройки easymotion
 let g:EasyMotion_do_mapping = 0 " Disable default mappings
@@ -105,7 +115,7 @@ map <Leader>j <Plug>(easymotion-j)
 map <Leader>k <Plug>(easymotion-k)
 
 
-set background=light
+"set background=light
 set undofile
 " Autosave. Saves buffer on any change of data in it
 " Saves buffer on any change of data in it

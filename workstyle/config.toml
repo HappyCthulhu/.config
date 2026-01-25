@@ -9,13 +9,11 @@
 # Note if multiple patterns are present in the same application name,
 # precedence is given in order of apparition in this file.
 
+"telegram" = "Т"
 "alacritty" = ""
-"github" = ""
-"rust" = ""
-"google" = ""
+"google" = ""
 "private browsing" = ""
 "firefox" = ""
-"chrome" = ""
 "file manager" = ""
 "libreoffice calc" = ""
 "libreoffice writer" = ""
@@ -31,6 +29,10 @@
 "disk usage" = ""
 ".pdf" = ""
 "code" = "💻"
+"vlc" = "🎬"
+"datagrip" = "🗃️"
+"qbittorrent" = "🔗"
+"obs" = "📹"
 
 [other]
 fallback_icon = "🤨"

@@ -3,8 +3,8 @@ KERNEL=="serio1"
 SUBSYSTEM=="serio"
 DRIVERS="psmouse"
 ATTR{name}=="TPPS/2 Elan TrackPoint",
-ATTR{protocol}="TPPS/2",
-ATTR{rate}="10",
-ATTR{resolution}="10"
-ATTR{sensitivity}="100"
-ATTR{device/speed}="1"
+#ATTR{protocol}="TPPS/2",
+#ATTR{rate}="10",
+#ATTR{resolution}="10"
+#ATTR{sensitivity}="100"
+#ATTR{device/speed}="1"
