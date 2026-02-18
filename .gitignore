@@ -163,7 +163,5 @@ marmot-data/
 fish_history
 
 # CopyQ runtime files
-copyq/*.dat
-copyq/*.lock
-copyq/*geometry*
-
+copyq/*
+!copyq/copyq.conf
