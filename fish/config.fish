@@ -32,8 +32,8 @@ function fish_user_key_bindings
 
     #    bind \cr -M insert peco_select_history
 
-    bind -M insert \cn ranger
-    bind \cn ranger
+    bind -M insert \cn yazi
+    bind \cn yazi
 
     bind --preset u up-or-search
     bind --preset \cr down-or-search
@@ -42,6 +42,10 @@ function fish_user_key_bindings
     bind \ct _new_shell
 
 end
+
+
+
+
 
 direnv hook fish | source
 #set -g direnv_fish_mode eval_on_arrow
@@ -69,6 +73,8 @@ alias rg="rg -i"
 alias t="touch"
 alias wlc="wl-copy"
 alias wlp="wl-paste --type text/plain"
+alias dcp="docker compose"
+alias lzs="lazyssh"
 
 #alias xc="xclip -sel c"
 
@@ -83,9 +89,15 @@ alias gst="git status"
 alias gsw="git switch"
 alias gp="git pull"
 alias sp="sudo pacman"
-alias rd="ripdrag -a -x -n"
+alias p="pacman"
+alias dr="dragon -a -x "
 
 alias laz="lazydocker"
+function rwb
+    pkill -ie waybar
+    waybar -c ~/.config/waybar/hypr_config.json &>/dev/null &
+    disown
+end
 
 #if test -f /root/.autojump/share/autojump/autojump.fish; . /root/.autojump/share/autojump/autojump.fish; end
 #
@@ -104,7 +116,7 @@ if test -f /home/valera/.autojump/share/autojump/autojump.fish; . /home/valera/.
 set EDITOR nvim
 #autojump
 pyenv init - | source
-tmux
+
 #tmux attach-session -t default || tmux new-session -s default
 mcfly init fish | source
 set -gx MCFLY_KEY_SCHEME vim
@@ -116,7 +128,7 @@ set SDL_VIDEODRIVER wayland
 set _JAVA_AWT_WM_NONREPARENTING 1
 set QT_QPA_PLATFORM wayland
 #set XDG_CURRENT_DESKTOP sway
-set XDG_SESSION_DESKTOP sway
+# set XDG_SESSION_DESKTOP sway
 #set -x WAYLAND_DISPLAY wayland-1
 
 # Получаем ID текущего пользователя
@@ -126,25 +138,10 @@ set user_id (id -u)
 set socket_path_0 /run/user/$user_id/wayland-0
 set socket_path_1 /run/user/$user_id/wayland-1
 
-# Проверяем сокеты и устанавливаем WAYLAND_DISPLAY соответственно
-if test -e $socket_path_0
-    set -x WAYLAND_DISPLAY wayland-0
-    # "WAYLAND_DISPLAY set to wayland-0 because the Wayland socket wayland-0 exists."
-else if test -e $socket_path_1
-    set -x WAYLAND_DISPLAY wayland-1
-    # "WAYLAND_DISPLAY set to wayland-1 because the Wayland socket wayland-1 exists."
-else
-    # "No Wayland socket found. WAYLAND_DISPLAY is not set."
-end
-
 atuin init fish | source
 #atuin init fish --disable-up-arrow | source
 
 # Всегда экспортируем DISPLAY, подхваченный от оболочки
-if test -z "$DISPLAY"
-    # Sway/Hyprland обычно стартует XWayland на :0
-    set -x DISPLAY :0
-end
 
 # Указываем на файл с MIT-MAGIC-COOKIE (тот же, что создаёт Sway)
 if test -z "$XAUTHORITY"
@@ -164,4 +161,26 @@ set OOO_FORCE_DESKTOP gnome
 set GNOME_ACCESSIBILITY 1
 set QT_ACCESSIBILITY 1
 set QT_LINUX_ACCESSIBILITY_ALWAYS_ON 1
+
+#test $TERM != "alacritty"; and exec tmux
+
+set -gx KITTY_SHELL_INTEGRATION enabled
+
+function yazi
+    set tmp (mktemp -t "yazi-cwd.XXXXXX")
+
+    command yazi $argv --cwd-file="$tmp"
+
+    if test -f "$tmp"
+        set cwd (cat "$tmp")
+        if test -n "$cwd"
+            cd "$cwd"
+        end
+        rm -f "$tmp"
+    end
+end
+
+
+
+tmux
 
