@@ -5,6 +5,7 @@ SETUVAR --export GTK_USE_PORTAL:1
 SETUVAR --export --path PATH:/home/valera/\x2eyarn/bin\x1e/opt/postgresql15/bin\x1e/home/valera/\x2epyenv/shims\x1e/home/valera/\x2eautojump/bin\x1e/home/valera/\x2enimble/bin\x1e/home/valera/\x2ecargo/bin\x1e/home/valera/\x2econfig/emacs/bin\x1e/home/valera/\x2elocal/bin\x1e/home/valera/\x2epyenv/bin\x1e/home/valera/go/bin\x1e/home/valera/\x2eautojump/bin\x1e/usr/local/sbin\x1e/usr/local/bin\x1e/usr/bin\x1e/var/lib/flatpak/exports/bin\x1e/usr/lib/jvm/default/bin\x1e/usr/bin/site_perl\x1e/usr/bin/vendor_perl\x1e/usr/bin/core_perl\x1e/usr/lib/rustup/bin\x1e/home/valera/\x2elocal/share/JetBrains/Toolbox/scripts
 SETUVAR --export PYENV_ROOT:/home/valera/\x2epyenv
 SETUVAR --export TERMFILECHOOSER_TERMINAL:/usr/bin/alacritty
+SETUVAR --export UEBERZUGPP_RESIZE_DELAY:0
 SETUVAR --export VIRTUAL_ENV_DISABLE_PROMPT:1
 SETUVAR Z_CMD:z
 SETUVAR Z_DATA_DIR:/home/valera/\x2elocal/share/z
