@@ -161,7 +161,6 @@ zoom.conf
 zoomus.conf
 cursor/
 fish/completions/nvm.fish
-fish/conf.d/
 fish/fish_variables.CONFLICT
 fish/functions/_nvm_index_update.fish
 fish/functions/_nvm_list.fish
