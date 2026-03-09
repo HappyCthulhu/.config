@@ -71,10 +71,10 @@ alias m="mkdir -v"
 alias mv="mv -v"
 alias rg="rg -i"
 alias t="touch"
-alias wlc="wl-copy"
 alias wlp="wl-paste --type text/plain"
 alias dcp="docker compose"
 alias lzs="lazyssh"
+alias clipse="clipse -enable-real-time"
 
 #alias xc="xclip -sel c"
 
@@ -180,7 +180,41 @@ function yazi
     end
 end
 
+function wlc
+    if isatty stdin
+        if test (count $argv) -eq 0
+            echo "Usage: wlc <file>"
+            return 1
+        end
+        wl-copy < $argv[1]
+    else
+        wl-copy
+    end
+end
 
 
 tmux
 
+
+
+
+function timer --description "CLI timer with notification and sound"
+    if test (count $argv) -lt 1
+        echo "Usage: timer <duration> [message]"
+        return 1
+    end
+
+    set duration $argv[1]
+
+    if test (count $argv) -ge 2
+        set message (string join " " $argv[2..-1])
+    else
+        set message "Timer finished ($duration)"
+    end
+
+    termdown $duration && begin
+        notify-send -u critical "$message"
+        pw-play /usr/share/sounds/freedesktop/stereo/complete.oga >/dev/null 2>&1 &
+        disown
+    end
+end
