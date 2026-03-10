@@ -1,4 +1,5 @@
 function fish_user_key_bindings
+
     bind -M insert \eb prevd-or-backward-word
 
     bind -M insert \cf forward-char
@@ -14,9 +15,6 @@ function fish_user_key_bindings
 
     bind --preset u up-or-search
     bind --preset \cr down-or-search
-
-    bind -M insert \ct _new_shell    
-    bind \ct _new_shell
 
 end
 

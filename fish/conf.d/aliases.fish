@@ -5,6 +5,11 @@ alias mkdir="mkdir -v"
 alias m="mkdir -v"
 alias t="touch"
 
+alias ls="eza --group-directories-first --icons"
+alias ll="eza -l --git --group-directories-first --icons"
+alias la="eza -la --git --group-directories-first --icons"
+alias lt="eza --tree --level=2 --icons"
+
 alias s="sudo"
 alias sv="sudo vim"
 alias sn="sudo nvim"
