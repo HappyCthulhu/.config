@@ -85,7 +85,7 @@ bindsym $mod+z exec --no-startup-id morc_menu
 exec google-chrome-stable
 exec /opt/google/chrome/google-chrome --profile-directory=Default --app-id=majiogicmcnmdhhlgmkahaleckhjbmlk
 #exec pycharm
-exec warpd
+# exec warpd
 bindsym $mod+Ctrl+m exec terminal -e 'alsamixer'
 #exec --no-startup-id pulseaudio
 #exec --no-startup-id pa-applet
