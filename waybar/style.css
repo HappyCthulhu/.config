@@ -13,6 +13,7 @@ window#waybar button,
 window#waybar label {
   font-family: FontAwesome, Roboto, Helvetica, Arial, sans-serif;
   font-size: 13px;
+  color: #ffffff;
 }
 
 /* 2) Панель: прозрачная, отступы сверху/снизу */
@@ -50,11 +51,12 @@ window#waybar widget {
 }
 #workspaces button:hover {
   box-shadow: inset 0 -3px #ffffff;
+  color: #ffffff;
 }
 #workspaces button.active {
   background-color: #64727D;
   box-shadow: inset 0 -3px #ffffff;
-  color: #80c0ff;
+  color: #ffffff;
 }
 #workspaces button.visible:not(.active) {
   background-color: #c76a18;
@@ -106,7 +108,7 @@ window#waybar widget {
 /* cpu */
 #cpu {
   background-color: rgba(46, 204, 113, 0.6);
-  color: #000000;
+  color: #ffffff;
   padding: 0 10px;
 }
 
@@ -114,18 +116,21 @@ window#waybar widget {
 #memory {
   background-color: rgba(155, 89, 182, 0.6);
   padding: 0 10px;
+  color: #ffffff;
 }
 
 /* disk */
 #disk {
   background-color: rgba(150, 75, 0, 0.6);
   padding: 0 10px;
+  color: #ffffff;
 }
 
 /* temperature */
 #temperature {
   background-color: rgba(240, 147, 43, 0.6);
   padding: 0 10px;
+  color: #ffffff;
 }
 #temperature.critical {
   background-color: rgba(235, 77, 75, 0.6);
@@ -141,6 +146,7 @@ window#waybar widget {
 #network {
   background-color: rgba(41, 128, 185, 0.6);
   padding: 0 10px;
+  color: #ffffff;
 }
 #network.disconnected {
   background-color: rgba(245, 60, 60, 0.6);
@@ -149,18 +155,18 @@ window#waybar widget {
 /* pulseaudio */
 #pulseaudio {
   background-color: rgba(241, 196, 15, 0.6);
-  color: #000000;
+  color: #ffffff;
   padding: 0 10px;
 }
 #pulseaudio.muted {
   background-color: rgba(144, 177, 177, 0.6);
-  color: #2a5c45;
+  color: #ffffff;
 }
 
 /* custom-media */
 #custom-media {
   background-color: rgba(102, 204, 153, 0.6);
-  color: #2a5c45;
+  color: #ffffff;
   padding: 0 10px;
   min-width: 100px;
 }
@@ -175,10 +181,11 @@ window#waybar widget {
 #idle_inhibitor {
   background-color: rgba(45, 52, 54, 0.6);
   padding: 0 10px;
+  color: #ffffff;
 }
 #idle_inhibitor.activated {
   background-color: rgba(236, 240, 241, 0.6);
-  color: #2d3436;
+  color: #ffffff;
 }
 
 /* scratchpad */
@@ -190,7 +197,7 @@ window#waybar widget {
 /* mpd */
 #mpd {
   background-color: rgba(102, 204, 153, 0.6);
-  color: #2a5c45;
+  color: #ffffff;
   padding: 0 10px;
 }
 #mpd.disconnected {
@@ -206,7 +213,7 @@ window#waybar widget {
 /* language */
 #language {
   background-color: rgba(0, 176, 147, 0.6);
-  color: #740864;
+  color: #ffffff;
   padding: 0 5px;
   margin: 0 5px;
   min-width: 16px;

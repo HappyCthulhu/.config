@@ -5,9 +5,9 @@
     // "width": 1280, // Waybar width
     "spacing": 4, // Gaps between modules (4px)
     // Choose the order of the modules
-    "modules-left": ["hyprland/workspaces", "hyprland/mode", "hyprland/scratchpad", "custom/media"],
+    "modules-left": ["hyprland/workspaces", "hyprland/submap", "mpris"],
     "modules-center": ["hyprland/window"],
-    "modules-right": ["custom/toggle_dunst", "custom/hypridle", "idle_inhibitor", "pulseaudio", "network", "cpu", "memory", "disk", "temperature", "backlight", "keyboard-state", "hyprland/language", "battery", "battery#bat2", "clock", "clock#clock2", "tray"],
+    "modules-right": ["custom/toggle_dunst", "custom/hypridle", "idle_inhibitor", "pulseaudio", "network", "cpu", "memory", "disk", "temperature", "backlight", "keyboard-state", "hyprland/language", "battery", "clock", "clock#clock2", "tray"],
     // Modules configuration
     // "hyprland/workspaces": {
     //     "disable-scroll": true,
@@ -32,12 +32,13 @@
     //         "Russian": "RU"
     //     }
     // },
+    "hyprland/language": {
+      "format": "{short}"
+    },
     "custom/toggle_dunst": {
-        "format": "{}",
-        "tooltip": false,
-        "exec": "dunstctl is-paused | grep -q true && echo '🔕' || echo '🔔'",
-        "interval": 1,
-        "on-click": "dunstctl set-paused $(dunstctl is-paused | grep -q true && echo false || echo true)"
+      "exec": "/home/valera/.config/waybar/dunst_status.sh",
+      "signal": 8,
+      "on-click": "~/.config/waybar/toggle_dunst.sh; pkill -RTMIN+8 waybar"
     },
     "keyboard-state": {
         "numlock": true,
@@ -48,8 +49,8 @@
             "unlocked": ""
         }
     },
-    "hyprland/mode": {
-        "format": "<span style=\"italic\">{}</span>"
+    "hyprland/submap": {
+      "format": "<span style=\"italic\">{}</span>"
     },
     "hyprland/scratchpad": {
         "format": "{icon} {count}",
@@ -60,7 +61,7 @@
     },
     "disk": {
         "interval": 30,
-        "format": "{free} 🗃️",
+        "format": "{free} 🗃️"
     },
     "idle_inhibitor": {
         "format": "{icon}",
@@ -134,9 +135,6 @@
         // "format-full": "",
         "format-icons": ["", "", "", "", ""]
     },
-    "battery#bat2": {
-        "bat": "BAT2"
-    },
     "network": {
         // "interface": "wlp2*", // (Optional) To force the use of this interface
         "format-wifi": "{essid} ({signalStrength}%) ",
@@ -164,18 +162,6 @@
             "default": ["", "", ""]
         },
         "on-click": "pavucontrol"
-    },
-    "custom/media": {
-        "format": "{icon} {}",
-        "return-type": "json",
-        "max-length": 40,
-        "format-icons": {
-            "spotify": "",
-            "default": "🎜"
-        },
-        "escape": true,
-        "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
-        // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
     },
     "custom/hypridle": {
       "exec": "~/.local/bin/hypridle-status.sh",
