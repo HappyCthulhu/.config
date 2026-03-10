@@ -1,8 +1,11 @@
 [global]
-    frame_width = 1
-    frame_color = "#788388"
-    
-    font = Noto Sans 10
+    layer = overlay
+    corner_radius = 10
+    enable_recursive_icon_lookup = true
+
+
+    frame_width = 0
+    font = Noto Sans 11
     
     # Allow a small subset of html markup:
     #   <b>bold</b>
@@ -36,13 +39,6 @@
     # Possible values are "left", "center" and "right".
     alignment = left
     
-    # The frequency with wich text that is longer than the notification
-    # window allows bounces back and forth.
-    # This option conflicts with "word_wrap".
-    # Set to 0 to disable.
-    bounce_freq = 5
-
-    
     # Show age of message if message is older than show_age_threshold
     # seconds.
     # Set to -1 to disable.
@@ -68,16 +64,15 @@
     # the top and down respectevly.
     # The width can be negative.  In this case the actual width is the
     # screen width minus the width defined in within the geometry option.
-    geometry = "0x4-25+25"
+    width = 300
+    notification_limit = 4
+    origin = top-right
+    offset = (25, 25)
     
     # Shrink window if it's smaller than the width.  Will be ignored if
     # width is 0.
     shrink = yes
     
-    # The transparency of the window.  Range: [0; 100].
-    # This option will only work if a compositing windowmanager is
-    # present (e.g. xcompmgr, compiz, etc.).
-    transparency = 30
     
     # Don't remove messages, if the user is idle (no mouse or keyboard input)
     # for longer than idle_threshold seconds.
@@ -114,12 +109,12 @@
     # The height of a single line.  If the height is smaller than the
     # font height, it will get raised to the font height.
     # This adds empty space above and under the text.
-    line_height = 0
+    line_height = 2
     
     # Draw a line of "separator_height" pixel height between two
     # notifications.
     # Set to 0 to disable.
-    separator_height = 1
+    separator_height = 0
     
     # Padding between text and separator.
     # padding = 8
@@ -134,12 +129,7 @@
     #  * foreground: use the same color as the foreground;
     #  * frame: use the same color as the frame;
     #  * anything else will be interpreted as a X color.
-    separator_color = #263238
-    
-    # Print a notification on startup.
-    # This is mainly for error detection, since dbus (re-)starts dunst
-    # automatically after a crash.
-    startup_notification = false
+    #separator_color = "#263238"
     
     # dmenu path.
     dmenu = /usr/bin/dmenu -p dunst:
@@ -154,45 +144,32 @@
     icon_path = /usr/share/icons/Adwaita/16x16/status/:/usr/share/icons/Adwaita/16x16/devices/
 
     # Limit icons size.
-    max_icon_size=128
+    max_icon_size=48
+    min_icon_size=24
 
-[shortcuts]
-
-    # Shortcuts are specified as [modifier+][modifier+]...key
-    # Available modifiers are "ctrl", "mod1" (the alt-key), "mod2",
-    # "mod3" and "mod4" (windows-key).
-    # Xev might be helpful to find names for keys.
-    
-    # Close notification.
-    close = mod1+space
-    
-    # Close all notifications.
-    # close_all = ctrl+shift+space
-    close_all = ctrl+mod1+space
-
-    # Redisplay last message(s).
-    # On the US keyboard layout "grave" is normally above TAB and left
-    # of "1".
-    history = ctrl+mod4+h 
-    
-    # Context menu.
-    context = ctrl+mod1+c
+    progress_bar = true
+    progress_bar_height = 6
+    progress_bar_corner_radius = 3
+    progress_bar_frame_width = 0
+    progress_bar_min_width = 120
+    progress_bar_max_width = 300
 
 [urgency_low]
     # IMPORTANT: colors have to be defined in quotation marks.
     # Otherwise the "#" and following would be interpreted as a comment.
-    background = "#263238"
-    foreground = "#556064"
-    timeout = 10
+    background = "#1E2529DD"
+    foreground = "#8FA3AD"
+    timeout = 8
 
 [urgency_normal]
-    background = "#263238"
-    foreground = "#F9FAF9"
+    background = "#263238DD"
+    foreground = "#F1F5F9"
     timeout = 10
 
 [urgency_critical]
-    background = "#D62929"
-    foreground = "#F9FAF9"
+    background = "#B71C1CDD"
+    foreground = "#FFFFFF"
+    frame_color = "#FF5252"
     timeout = 0
 
 
