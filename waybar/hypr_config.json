@@ -1,5 +1,5 @@
 {
-    // "layer": "top", // Waybar at top layer
+    "layer": "top",
     // "position": "bottom", // Waybar position (top|bottom|left|right)
     "height": 30, // Waybar height (to be removed for auto height)
     // "width": 1280, // Waybar width
@@ -7,7 +7,7 @@
     // Choose the order of the modules
     "modules-left": ["hyprland/workspaces", "hyprland/submap", "mpris"],
     "modules-center": ["hyprland/window"],
-    "modules-right": ["custom/toggle_dunst", "custom/hypridle", "idle_inhibitor", "pulseaudio", "network", "cpu", "memory", "disk", "temperature", "backlight", "keyboard-state", "hyprland/language", "battery", "clock", "clock#clock2", "tray"],
+    "modules-right": ["custom/toggle_dunst", "custom/hypridle", "idle_inhibitor", "pulseaudio", "network", "cpu", "memory", "custom/gpu_vram", "disk", "temperature", "backlight", "keyboard-state", "hyprland/language", "battery", "clock", "clock#clock2", "tray"],
     // Modules configuration
     // "hyprland/workspaces": {
     //     "disable-scroll": true,
@@ -109,6 +109,13 @@
     "memory": {
         "format": "{}% "
     },
+    "custom/gpu_vram": {
+        "exec": "/home/valera/.config/waybar/gpu_vram.sh",
+        "interval": 2,
+        "return-type": "json",
+        "format": "{text}",
+        "tooltip": true
+    },
     "temperature": {
         // скрипт для выведения файлов "name" для определения, где лежит температура (должен называться в духе "k10temp")
         // for i in /sys/class/hwmon/hwmon*/name; do echo -n "$i: "; cat $i; done
@@ -166,9 +173,20 @@
     "custom/hypridle": {
       "exec": "~/.local/bin/hypridle-status.sh",
       "interval": 2,
-      "on-click": "~/.local/bin/toggle-hypridle.sh",
+      "signal": 9,
+      "on-click": "~/.local/bin/toggle-hypridle.sh; pkill -RTMIN+9 waybar",
       "tooltip": true,
       "tooltip-format": "Toggle auto lock & suspend"
+    },
+    "mpris": {
+      "format": "{player_icon} {dynamic}",
+      "format-paused": "{player_icon} {dynamic}",
+      "max-length": 30,
+      "dynamic-len": 24,
+      "title-len": 18,
+      "artist-len": 12,
+      "album-len": 0,
+      "ellipsis": "…"
     }
 }
 

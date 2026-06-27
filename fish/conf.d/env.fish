@@ -10,6 +10,7 @@ set -gx SDL_VIDEODRIVER wayland
 set -gx _JAVA_AWT_WM_NONREPARENTING 1
 set -gx QT_QPA_PLATFORM wayland
 
+
 # wayland
 #set -gx ACCESSIBILITY_ENABLED 1
 #set -gx GTK_MODULES gail:atk-bridge

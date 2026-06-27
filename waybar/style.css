@@ -119,6 +119,13 @@ window#waybar widget {
   color: #ffffff;
 }
 
+/* gpu vram */
+#custom-gpu_vram {
+  background-color: rgba(52, 152, 219, 0.6);
+  padding: 0 10px;
+  color: #ffffff;
+}
+
 /* disk */
 #disk {
   background-color: rgba(150, 75, 0, 0.6);
