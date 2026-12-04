@@ -56,5 +56,5 @@ desc = "Open with command"
 
 [[mgr.prepend_keymap]]
 on   = "<C-l>"
-run  = "shell -- setsid dragon -a -x \"$@\" >/dev/null 2>&1 &"
-desc = "Drag & drop via dragon"
+run  = 'shell -- /home/valera/.local/bin/dragon -a -x %s'
+desc = "Drag selected files via dragon"

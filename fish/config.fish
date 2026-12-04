@@ -18,4 +18,14 @@ function fish_user_key_bindings
 
 end
 
+# BEGIN gtrash integration
+if status is-interactive
+    set -gx GTRASH_HOME_TRASH_DIR "$HOME/.local/share/Trash"
+    set -gx GTRASH_ONLY_HOME_TRASH false
+    set -gx GTRASH_HOME_TRASH_FALLBACK_COPY false
+
+    alias rm='gtrash put --rm-mode'
+end
+# END gtrash integration
+
 

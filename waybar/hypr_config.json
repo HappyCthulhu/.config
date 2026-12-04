@@ -7,7 +7,7 @@
     // Choose the order of the modules
     "modules-left": ["hyprland/workspaces", "hyprland/submap", "mpris"],
     "modules-center": ["hyprland/window"],
-    "modules-right": ["custom/toggle_dunst", "custom/hypridle", "idle_inhibitor", "pulseaudio", "network", "cpu", "memory", "custom/gpu_vram", "disk", "temperature", "backlight", "keyboard-state", "hyprland/language", "battery", "clock", "clock#clock2", "tray"],
+    "modules-right": ["custom/toggle_dunst", "custom/hypridle", "custom/lid-awake", "idle_inhibitor", "pulseaudio", "network", "cpu", "memory", "custom/gpu_vram", "custom/disk-free", "temperature", "backlight", "keyboard-state", "hyprland/language", "battery", "clock", "clock#clock2", "tray"],
     // Modules configuration
     // "hyprland/workspaces": {
     //     "disable-scroll": true,
@@ -59,9 +59,20 @@
         "tooltip": true,
         "tooltip-format": "{app}: {title}"
     },
-    "disk": {
+    "custom/disk-free": {
+        "exec": "$HOME/.config/waybar/disk_status.py",
+        "return-type": "json",
         "interval": 30,
-        "format": "{free} 🗃️"
+        "signal": 10,
+        "on-click": "pkill -RTMIN+10 -u $(id -u) -x waybar",
+        "exec-on-event": false
+    },
+    "custom/lid-awake": {
+        "exec": "$HOME/.local/bin/lid-awake bar",
+        "return-type": "json",
+        "interval": 3,
+        "on-click": "$HOME/.local/bin/lid-awake toggle",
+        "exec-on-event": true
     },
     "idle_inhibitor": {
         "format": "{icon}",
@@ -76,7 +87,7 @@
         "spacing": 10
     },
     "clock": {
-      "format": "{:%d (%a) %m (%b)-%Y} ",
+      "format": "{:%d (%a) %m (%b)-%Y}",
       "tooltip-format": "<tt><small>{calendar}</small></tt>",
         "calendar": {
                     "mode"          : "year",
@@ -91,9 +102,6 @@
                               "today":      "<span color='#ff6699'><b><u>{}</u></b></span>"
                               }
                     },
-    "clock#clock2": {
-        "format": "{:%H:%M} 🕗", // i cant formate time in this module idk why
-},
         "actions":  {
                     "on-click-right": "mode",
                     "on-click-forward": "tz_up",
@@ -101,6 +109,9 @@
                     "on-scroll-up": "shift_up",
                     "on-scroll-down": "shift_down"
                     }
+    },
+    "clock#clock2": {
+        "format": "{:%H:%M} "
     },
     "cpu": {
         "format": "{usage}% ",
@@ -126,9 +137,10 @@
     "backlight": {
         // "device": "acpi_video1",
         "format": "{percent}% {icon}",
-        "format-icons": ["", "", "", "", "", "", "", "", ""]
+        "format-icons": [""]
     },
     "battery": {
+        "bat": "BAT0",
         "states": {
             // "good": 95,
             "warning": 30,
@@ -189,5 +201,3 @@
       "ellipsis": "…"
     }
 }
-
-

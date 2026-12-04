@@ -15,5 +15,5 @@ SETUVAR _fisher_upgraded_to_4_4:\x1d
 SETUVAR autovenv_announce:yes
 SETUVAR autovenv_dir:venv
 SETUVAR autovenv_enable:yes
-SETUVAR fish_user_paths:/home/valera/\x2enimble/bin\x1e/home/valera/\x2ecargo/bin\x1e/home/valera/\x2econfig/emacs/bin\x1e/home/valera/\x2elocal/bin\x1e/home/valera/go/bin
+SETUVAR fish_user_paths:/home/valera/\x2elocal/share/intelli\x2dshell/bin\x1e/home/valera/\x2enimble/bin\x1e/home/valera/\x2ecargo/bin\x1e/home/valera/\x2econfig/emacs/bin\x1e/home/valera/\x2elocal/bin\x1e/home/valera/go/bin
 SETUVAR fish_user_shell:/usr/bin/fish

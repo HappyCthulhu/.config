@@ -1,4 +1,3 @@
-alias rm='rm -iv'
 alias cp='cp -i'
 alias mv='mv -iv'
 alias mkdir="mkdir -v"
