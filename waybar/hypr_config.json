@@ -130,8 +130,10 @@
     "temperature": {
         // скрипт для выведения файлов "name" для определения, где лежит температура (должен называться в духе "k10temp")
         // for i in /sys/class/hwmon/hwmon*/name; do echo -n "$i: "; cat $i; done
-        "hwmon-path": "/sys/class/hwmon/hwmon4/temp1_input",
-        "format": "{temperatureC}°C {icon}",
+        "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
+        "input-filename": "temp1_input",
+        "format": "{temperatureC}°C <span font_family='Font Awesome 7 Free Solid'>{icon}</span>",
+        "tooltip-format": "CPU (AMD Tctl): {temperatureC}°C",
         "format-icons": ["", "", ""]
     },
     "backlight": {
@@ -146,10 +148,10 @@
             "warning": 30,
             "critical": 15
         },
-        "format": "{capacity}% {icon}",
-        "format-charging": "{capacity}% ",
-        "format-plugged": "{capacity}% ",
-        "format-alt": "{time} {icon}",
+        "format": "{capacity}% <span font_family='Font Awesome 7 Free Solid'>{icon}</span>",
+        "format-charging": "{capacity}% <span font_family='Font Awesome 7 Free Solid'></span>",
+        "format-plugged": "{capacity}% <span font_family='Font Awesome 7 Free Solid'></span>",
+        "format-alt": "{time} <span font_family='Font Awesome 7 Free Solid'>{icon}</span>",
         // "format-good": "", // An empty format will hide the module
         // "format-full": "",
         "format-icons": ["", "", "", "", ""]
